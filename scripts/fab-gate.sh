@@ -6,7 +6,7 @@ set -u
 
 board="${1:-}"
 if [ -z "$board" ] && [ ! -t 0 ]; then
-  # the board path sits under a different key depending on the Konnect tool
+  # the board path sits under a different key depending on the Copperpour tool
   board=$(jq -r '[.tool_input | .. | strings | select(endswith(".kicad_pcb"))][0] // empty' 2>/dev/null)
 fi
 

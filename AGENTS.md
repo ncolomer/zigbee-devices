@@ -7,7 +7,7 @@
 **Framework:** Arduino 3
 **Platform:** https://github.com/pioarduino/platform-espressif32
 **Board:** `seeed_xiao_esp32c6`
-**PCB Design:** KiCad 10, edited exclusively via the Konnect MCP server
+**PCB Design:** KiCad 10, edited exclusively via the Copperpour MCP server
 
 **Key Rules:**
 - Keep code simple, not defensive (DIY philosophy)
@@ -219,33 +219,33 @@ nvs.putUShort("key", val);
 nvs.end();
 ```
 
-## Hardware / PCB Work (KiCad 10 + Konnect MCP)
+## Hardware / PCB Work (KiCad 10 + Copperpour MCP)
 
-Hardware design files live alongside firmware in each project's `hardware/` folder (see `garage-console/hardware` for the established pattern). All PCB projects target **KiCad 10** and are edited through the **Konnect MCP server** — never a different KiCad version or a bare `kicad-cli`/GUI workflow without it. Explore Konnect's own tool catalog at runtime (it's self-describing); the notes below are gotchas that aren't obvious from the tool descriptions themselves. When editing `.kicad_pro`/`.kicad_sch`/`.kicad_pcb` files:
+Hardware design files live alongside firmware in each project's `hardware/` folder (see `garage-console/hardware` for the established pattern). All PCB projects target **KiCad 10** and are edited through the **Copperpour MCP server** — never a different KiCad version or a bare `kicad-cli`/GUI workflow without it. Explore Copperpour's own tool catalog at runtime (it's self-describing); the notes below are gotchas that aren't obvious from the tool descriptions themselves. When editing `.kicad_pro`/`.kicad_sch`/`.kicad_pcb` files:
 
-- **Never hand-edit KiCad files with text tools.** They're serialized object graphs with UUIDs and cross-references — a text edit can silently corrupt them. Route changes through the Konnect MCP server (KiCad IPC + validated file editing), not `str_replace`/raw file writes.
+- **Never hand-edit KiCad files with text tools.** They're serialized object graphs with UUIDs and cross-references — a text edit can silently corrupt them. Route changes through the Copperpour MCP server (KiCad IPC + validated file editing), not `str_replace`/raw file writes.
 - **Prefer project-local library tables** (`fp-lib-table`/`sym-lib-table` inside `hardware/`, as `garage-console` already does) over relying on global KiCad library aliases defined only in this machine's KiCad config — a global alias doesn't travel with the repo and silently breaks the project for anyone else who clones it.
 - **Save before running DRC, never in the same batch/call.** DRC reads the saved file from disk; calling it alongside a save can read pre-save state and report stale results.
-- **Zone fills go stale after copper edits.** After routing a trace, adding a via, or moving a component near a copper pour, refill zones before trusting DRC output (native `B` / Fill All Zones in KiCad, or Konnect's `refill_zones` tool) — otherwise clearance violations can be false in either direction (phantom errors against an un-refreshed pour, or a false "clean" result).
+- **Zone fills go stale after copper edits.** After routing a trace, adding a via, or moving a component near a copper pour, refill zones before trusting DRC output (native `B` / Fill All Zones in KiCad, or Copperpour's `refill_zones` tool) — otherwise clearance violations can be false in either direction (phantom errors against an un-refreshed pour, or a false "clean" result).
 - **Fab export gate.** Never export fab files (gerbers, position files, IPC-2581, ODB++) from a board whose zones weren't just refilled: gerbers are plotted from the *stored* fill, and a stale pour once shorted 3V3 to GND on ordered boards. Run `scripts/fab-gate.sh <board.kicad_pcb>` first, which does:
   ```bash
   kicad-cli pcb drc --refill-zones --save-board --severity-error --exit-code-violations -o "$report" "$board"
   ```
   It refills all zones, saves the board, and fails on any DRC error. It rewrites the board file, so KiCad must be closed (the script refuses otherwise). Re-run it after the last copper edit, then export.
-- **Fab export hook.** `.claude/settings.json` runs the gate before Konnect's `export_gerber`, `export_manufacturing_package`, `export_position_file`, `export_ipc2581` and `export_odb`, and blocks the export if it fails (exit code 2 is what blocks a hook; the script's stderr goes back to the agent). Requires `jq` and `kicad-cli` on `PATH`. It only guards agent calls through Konnect, not exports done by hand in the KiCad GUI.
+- **Fab export hook.** `.claude/settings.json` runs the gate before Copperpour's `export_gerber`, `export_manufacturing_package`, `export_position_file`, `export_ipc2581` and `export_odb`, and blocks the export if it fails (exit code 2 is what blocks a hook; the script's stderr goes back to the agent). Requires `jq` and `kicad-cli` on `PATH`. It only guards agent calls through Copperpour, not exports done by hand in the KiCad GUI.
   ```json
   {
     "hooks": {
       "PreToolUse": [{
-        "matcher": "mcp__konnect__(export_gerber|export_manufacturing_package|export_position_file|export_ipc2581|export_odb)",
+        "matcher": "mcp__copperpour__(export_gerber|export_manufacturing_package|export_position_file|export_ipc2581|export_odb)",
         "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/fab-gate.sh" }]
       }]
     }
   }
   ```
-- **Pad geometry (size/shape/rotation) isn't exposed by Konnect's read tools** — `get_component_pads`/`get_footprint_info` return position/net/layer only. For precise clearance work near a pad edge, read the `.kicad_mod` file directly rather than estimating.
+- **Pad geometry (size/shape/rotation) isn't exposed by Copperpour's read tools** — `get_component_pads`/`get_footprint_info` return position/net/layer only. For precise clearance work near a pad edge, read the `.kicad_mod` file directly rather than estimating.
 - **`check_clearance` measures footprint-anchor-to-anchor distance, not real copper clearance** — don't use it to predict whether a trace/via will clash with a pad; it will silently return numbers many times larger than the real gap.
-- **No tool exists to delete a zone/copper pour** (`add_zone`/`add_copper_pour` are add-only; `delete_graphics` explicitly excludes zones). Rebuilding a pour currently has no supported path through Konnect; track upstream issue #431.
+- **No tool exists to delete a zone/copper pour** (`add_zone`/`add_copper_pour` are add-only; `delete_graphics` explicitly excludes zones). Rebuilding a pour currently has no supported path through Copperpour; track upstream issue #431.
 - **No tool sets a schematic symbol's "Exclude from BOM" / "Exclude from Board" flags** (`in_bom`/`on_board`) — `edit_schematic_component` doesn't expose either. A documentation-only symbol (module sourced/assembled by hand, kept in the schematic for reference) has to be marked up by hand-editing the `.kicad_sch` file directly; track upstream issue #435.
 
 ## Testing & Validation
