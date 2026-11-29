@@ -243,9 +243,8 @@ Hardware design files live alongside firmware in each project's `hardware/` fold
     }
   }
   ```
-- **Pad geometry (size/shape/rotation) isn't exposed by Copperpour's read tools** — `get_component_pads`/`get_footprint_info` return position/net/layer only. For precise clearance work near a pad edge, read the `.kicad_mod` file directly rather than estimating.
-- **`check_clearance` measures footprint-anchor-to-anchor distance, not real copper clearance** — don't use it to predict whether a trace/via will clash with a pad; it will silently return numbers many times larger than the real gap.
-- **No tool exists to delete a zone/copper pour** (`add_zone`/`add_copper_pour` are add-only; `delete_graphics` explicitly excludes zones). Rebuilding a pour currently has no supported path through Copperpour; track upstream issue #431.
+- **`check_clearance` never measures copper clearance** — its default `anchor` mode gives footprint-anchor-to-anchor distance and `courtyard` mode gives courtyard-to-courtyard distance. Don't use either to predict whether a trace/via will clash with a pad; use `get_component_pads` (it returns pad size/shape/rotation) for the geometry and `run_drc` for real clearance.
+- **Rebuilding a pour**: `delete_graphics` excludes zones; use `list_zones` then `delete_zone` with the UUID and revision it returns, then add the new zone and refill.
 - **No tool sets a schematic symbol's "Exclude from BOM" / "Exclude from Board" flags** (`in_bom`/`on_board`) — `edit_schematic_component` doesn't expose either. A documentation-only symbol (module sourced/assembled by hand, kept in the schematic for reference) has to be marked up by hand-editing the `.kicad_sch` file directly; track upstream issue #435.
 
 ## Testing & Validation
