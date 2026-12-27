@@ -2,6 +2,7 @@
 
 Two parts joined by one living hinge (one 0.2 mm layer), printed flat side by side:
 a tray (floor, USB wall, two side walls) and a rigid L (back panel and lid). The L folds up 90 degrees and snaps shut.
+Tray and cover are also modelled closed, with a revolute joint: drag the cover to open the case.
 Folded frame, mm: x along the board (terminals at x max), y=0 antenna edge, USB at y max, z=0 case bottom.
 """
 import math
@@ -188,20 +189,36 @@ def flat_matrix():
     return m
 
 
+def hinge_joint(root, tray, cover):
+    """Revolute joint, 0 (closed) to 90 degrees (flat, as printed). The axis is the pole between the two positions."""
+    y, z = YB + R - HINGE_W / 2, R - HINGE_W / 2
+    sk = tray.component.sketches.add(tray.component.yZConstructionPlane)
+    sk.name = 'Hinge axis'
+    a, b = (sk.modelToSketchSpace(mm(x, y, z)) for x in (X0, X1))
+    ln = sk.sketchCurves.sketchLines.addByTwoPoints(a, b)
+    G, K = adsk.fusion.JointGeometry, adsk.fusion.JointKeyPointTypes
+    ji = root.asBuiltJoints.createInput(cover, tray, G.createByCurve(ln.createForAssemblyContext(tray), K.MiddleKeyPoint))
+    ji.setAsRevoluteJointMotion(adsk.fusion.JointDirections.ZAxisJointDirection)
+    j = root.asBuiltJoints.add(ji)
+    j.name = 'Hinge'
+    lim = j.jointMotion.rotationLimits
+    lim.isMinimumValueEnabled = lim.isMaximumValueEnabled = True
+    lim.minimumValue, lim.maximumValue = 0, math.pi / 2
+    sk.isVisible = False
+    return j
+
+
 def build(root):
-    f = new_comp(root, 'Case closed')
-    tray, cover = Part(f.component), Part(f.component)
+    ot, oc = new_comp(root, 'Case tray'), new_comp(root, 'Case cover')
+    tray, cover = Part(ot.component), Part(oc.component)
     make_tray(tray)
     tray.body.name = 'tray'
     make_cover(cover)
     for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
         label(cover, text, y)
     cover.body.name = 'cover'
-    bent = Part(f.component)         # the folded hinge, for display and checks only
-    arc = [(YH - r * math.sin(a), R - r * math.cos(a)) for r, n in ((R, 1), (R - HINGE_T, -1))
-           for a in [math.pi / 2 * i / 12 for i in range(13)][::n]]
-    bent.prism('x', arc, X0 + C, X1 - C)
-    bent.body.name = 'hinge (bent)'
+    ot.isGrounded = True
+    hinge_joint(root, ot, oc)
 
     t = adsk.fusion.TemporaryBRepManager.get()
     flat, lid = t.copy(tray.body), t.copy(cover.body)
@@ -218,7 +235,7 @@ def build(root):
     bf.startEdit()
     o.component.bRepBodies.add(flat, bf).name = 'case'
     bf.finishEdit()
-    return f, o
+    return ot, oc, o
 
 
 def run(_context: str):
