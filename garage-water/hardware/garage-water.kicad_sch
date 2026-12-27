@@ -1332,6 +1332,222 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x04"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x04_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 58.42 60.96)
@@ -1368,26 +1584,6 @@
 	(no_connect
 		(at 60.96 121.92)
 		(uuid "ab3e42cd-6de6-439d-af78-a4fe206d04a5")
-	)
-	(label "GND"
-		(at 96.52 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a3a7557-db08-4c47-ac31-8ccab69018d5")
-	)
-	(label "GND"
-		(at 96.52 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "eb168098-603c-4221-9967-f41e09d98b3e")
 	)
 	(label "GND"
 		(at 96.52 114.3 180)
@@ -1550,16 +1746,6 @@
 		(uuid "ee541f8c-22ac-488f-adfb-7c63dc08c5a8")
 	)
 	(label "M1_IN"
-		(at 96.52 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fbc4ea59-060d-428b-a72d-d7d157d917f0")
-	)
-	(label "M1_IN"
 		(at 124.46 41.91 0)
 		(effects
 			(font
@@ -1618,16 +1804,6 @@
 			(justify left bottom)
 		)
 		(uuid "bd5b55a3-4e93-457e-a201-fff6acc3e17e")
-	)
-	(label "M2_IN"
-		(at 96.52 76.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "799dc62f-b6d3-4a2b-8930-e4ae2df98281")
 	)
 	(label "M2_IN"
 		(at 124.46 80.01 0)
@@ -1751,17 +1927,51 @@
 		)
 		(uuid "aa5ef76a-40f9-476e-9bae-04be3ac4ab4c")
 	)
-  (label "+3V3"
-    (at 238.76 110.49 0)
+	(label "+3V3"
+		(at 238.76 110.49 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fcae43a-cb28-4f5a-9134-03ccc020c0c8")
+	)
+	(label "GND"
+		(at 238.76 118.11 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "da7724a2-b97e-4922-b9a7-62a8d3990cb0")
+	)
+  (label "M1_IN"
+    (at 96.52 53.34 180)
     (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "4fcae43a-cb28-4f5a-9134-03ccc020c0c8")
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "48e7b945-cecf-4ecd-8624-fe0ad6fbc590")
   )
   (label "GND"
-    (at 238.76 118.11 0)
+    (at 96.52 55.88 180)
     (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "da7724a2-b97e-4922-b9a7-62a8d3990cb0")
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "519c82e9-1db4-4b99-8213-2cd29912c1c0")
+  )
+  (label "GND"
+    (at 96.52 60.96 180)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "778f25a4-0f34-42a8-a144-3d9e0472590f")
+  )
+  (label "M2_IN"
+    (at 96.52 58.42 180)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "b4d37d4d-8bef-489f-9b8e-4d83a48f653f")
   )
 	(symbol
 		(lib_id "garage_water:XIAO_HDR_A")
@@ -1814,15 +2024,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "HDR1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22438157"
 			(at 50.8 63.5 0)
 			(hide yes)
@@ -1831,7 +2032,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "HDR1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "garage_water:XIAO_HDR_B")
 		(at 50.8 114.3 0)
@@ -1883,15 +2093,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "HDR2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22438157"
 			(at 50.8 114.3 0)
 			(hide yes)
@@ -1900,94 +2101,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 101.6 38.1 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c0ac69eb-d0f3-44c4-8d57-52eeba1fa344")
-		(property "Reference" "J1"
-			(at 101.6 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "METER1"
-			(at 101.6 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
 		)
 		(instances
 			(project "garage-water"
 				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "J1")
+					(reference "HDR2")
 					(unit 1)
 				)
 			)
 		)
-	
-		(property "LCSC" "C173752"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "S2B-PH-K-S(LF)(SN)"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 101.6 38.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Device:D_TVS")
 		(at 124.46 38.1 90)
@@ -2039,15 +2162,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C2827682"
 			(at 124.46 38.1 0)
 			(hide yes)
@@ -2074,7 +2188,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 147.32 38.1 0)
@@ -2126,15 +2249,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C21190"
 			(at 147.32 38.1 0)
 			(hide yes)
@@ -2161,7 +2275,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 170.18 38.1 0)
@@ -2215,15 +2338,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 170.18 38.1 0)
 			(hide yes)
@@ -2250,7 +2364,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 193.04 38.1 0)
@@ -2302,15 +2425,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23162"
 			(at 193.04 38.1 0)
 			(hide yes)
@@ -2337,94 +2451,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 101.6 76.2 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4f3336e8-fca9-45c1-80f2-670c6b56197f")
-		(property "Reference" "J2"
-			(at 101.6 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "METER2"
-			(at 101.6 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
 		)
 		(instances
 			(project "garage-water"
 				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "J2")
+					(reference "R3")
 					(unit 1)
 				)
 			)
 		)
-	
-		(property "LCSC" "C173752"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "S2B-PH-K-S(LF)(SN)"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 101.6 76.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Device:D_TVS")
 		(at 124.46 76.2 90)
@@ -2476,15 +2512,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "D2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C2827682"
 			(at 124.46 76.2 0)
 			(hide yes)
@@ -2511,7 +2538,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 147.32 76.2 0)
@@ -2563,15 +2599,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C21190"
 			(at 147.32 76.2 0)
 			(hide yes)
@@ -2598,7 +2625,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 170.18 76.2 0)
@@ -2652,15 +2688,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 170.18 76.2 0)
 			(hide yes)
@@ -2687,7 +2714,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 193.04 76.2 0)
@@ -2739,15 +2775,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23162"
 			(at 193.04 76.2 0)
 			(hide yes)
@@ -2774,7 +2801,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
 		(at 101.6 114.3 0)
@@ -2826,15 +2862,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C157929"
 			(at 101.6 114.3 0)
 			(hide yes)
@@ -2861,7 +2888,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 147.32 114.3 0)
@@ -2913,15 +2949,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23138"
 			(at 147.32 114.3 0)
 			(hide yes)
@@ -2948,7 +2975,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 170.18 114.3 0)
@@ -3000,15 +3036,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25804"
 			(at 170.18 114.3 0)
 			(hide yes)
@@ -3035,7 +3062,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 193.04 114.3 0)
@@ -3089,15 +3125,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C15850"
 			(at 193.04 114.3 0)
 			(hide yes)
@@ -3124,7 +3151,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 215.9 114.3 0)
@@ -3178,15 +3214,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 215.9 114.3 0)
 			(hide yes)
@@ -3213,7 +3240,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 50.8 152.4 0)
@@ -3391,15 +3427,6 @@
 				)
 			)
 		)
-		(instances
-			(project "garage-water"
-				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
-					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C45783"
 			(at 238.76 114.3 0)
 			(hide yes)
@@ -3426,5 +3453,103 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 101.6 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4101ff2-6a47-42a0-b9e6-ef649174dd57")
+		(property "Reference" "J1"
+			(at 101.6 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "METERS"
+			(at 101.6 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "garage_water:TerminalBlock_Kefa_KF141R-2.54-4P_1x04_P2.54mm_Horizontal"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF141R-2-54-4P_C475126.pdf"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C475126"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KF141R-2.54-4P"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Cixi Kefa Elec"
+			(at 101.6 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "garage-water"
+				(path "/28a78f3f-c4e4-4fab-9825-8aa56734cc3b"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
 )
