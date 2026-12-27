@@ -1550,10 +1550,6 @@
 		)
 	)
 	(no_connect
-		(at 58.42 60.96)
-		(uuid "b242c877-f5d8-4a2a-b3b1-b4851c4c56d9")
-	)
-	(no_connect
 		(at 58.42 63.5)
 		(uuid "008c4e7f-354b-4257-9af9-12d1bbb1d63e")
 	)
@@ -1584,6 +1580,10 @@
 	(no_connect
 		(at 60.96 121.92)
 		(uuid "ab3e42cd-6de6-439d-af78-a4fe206d04a5")
+	)
+	(no_connect
+		(at 58.42 55.88)
+		(uuid "e2cd481d-c262-4387-b75a-fc25acbd46c7")
 	)
 	(label "GND"
 		(at 96.52 114.3 180)
@@ -1795,16 +1795,6 @@
 		)
 		(uuid "4bb3aa25-2cc5-4f65-a9b4-b07be3caac52")
 	)
-	(label "METER1"
-		(at 58.42 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bd5b55a3-4e93-457e-a201-fff6acc3e17e")
-	)
 	(label "M2_IN"
 		(at 124.46 80.01 0)
 		(effects
@@ -1854,16 +1844,6 @@
 			(justify left bottom)
 		)
 		(uuid "d20a9f63-49b2-4e27-b095-c2444e623d96")
-	)
-	(label "METER2"
-		(at 58.42 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0fee8f77-1843-4737-9efe-bebf082719ea")
 	)
 	(label "RELAY_CMD"
 		(at 58.42 66.04 0)
@@ -1949,30 +1929,70 @@
 		)
 		(uuid "da7724a2-b97e-4922-b9a7-62a8d3990cb0")
 	)
-  (label "M1_IN"
-    (at 96.52 53.34 180)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid "48e7b945-cecf-4ecd-8624-fe0ad6fbc590")
-  )
-  (label "GND"
-    (at 96.52 55.88 180)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid "519c82e9-1db4-4b99-8213-2cd29912c1c0")
-  )
-  (label "GND"
-    (at 96.52 60.96 180)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid "778f25a4-0f34-42a8-a144-3d9e0472590f")
-  )
-  (label "M2_IN"
-    (at 96.52 58.42 180)
-    (fields_autoplaced yes)
-    (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid "b4d37d4d-8bef-489f-9b8e-4d83a48f653f")
-  )
+	(label "M1_IN"
+		(at 96.52 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "48e7b945-cecf-4ecd-8624-fe0ad6fbc590")
+	)
+	(label "GND"
+		(at 96.52 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "519c82e9-1db4-4b99-8213-2cd29912c1c0")
+	)
+	(label "GND"
+		(at 96.52 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "778f25a4-0f34-42a8-a144-3d9e0472590f")
+	)
+	(label "M2_IN"
+		(at 96.52 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b4d37d4d-8bef-489f-9b8e-4d83a48f653f")
+	)
+	(label "METER1"
+		(at 58.42 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e5161a57-ae10-4656-a25b-511ae8df3566")
+	)
+	(label "METER2"
+		(at 58.42 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "33a5dc7b-48a2-4898-8680-9c7cc4338bae")
+	)
 	(symbol
 		(lib_id "garage_water:XIAO_HDR_A")
 		(at 50.8 63.5 0)
@@ -2914,7 +2934,7 @@
 				)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "100"
 			(at 147.32 114.3 90)
 			(effects
 				(font
@@ -2949,7 +2969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23138"
+		(property "LCSC" "C22775"
 			(at 147.32 114.3 0)
 			(hide yes)
 			(effects
@@ -2958,7 +2978,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF3300T5E"
+		(property "MPN" "0603WAF1000T5E"
 			(at 147.32 114.3 0)
 			(hide yes)
 			(effects
