@@ -47,3 +47,6 @@ node_modules/
 
 # Local scratch notes
 TODOS.md
+
+# Serial captures from ciat-heatpump/tools/listen.py
+capture-*.jsonl
