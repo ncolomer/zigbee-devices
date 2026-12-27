@@ -1,6 +1,7 @@
 """Fusion script: one-piece folding case for the garage-water carrier PCB.
 
-Prints flat and open. Two living hinges (floor/back, back/lid) fold it shut, a clip locks the lid.
+Two parts joined by one living hinge (one 0.2 mm layer), printed flat side by side:
+a tray (floor, USB wall, two side walls) and a rigid L (back panel and lid). The L folds up 90 degrees and snaps shut.
 Folded frame, mm: x along the board (terminals at x max), y=0 antenna edge, USB at y max, z=0 case bottom.
 """
 import math
@@ -9,47 +10,41 @@ import adsk.fusion
 
 # Board and module
 PCB_X, PCB_Y, PCB_T = 36.05, 23.8, 1.6
-UNDER = 2.6        # room for solder joints and pins under the board
-MODULE_Z = 11.04   # board top to XIAO PCB bottom: 8.5 socket + 2.54 header spacer
-USB_X = 10.2
+UNDER = 2.6                      # room for solder joints and pins under the board
+MODULE_Z = 11.04                 # board top to XIAO PCB bottom: 8.5 socket + 2.54 header spacer
+USB_X = 10.19
 # Case
 GAP, WALL = 0.3, 1.6
-HINGE_T = 0.2      # one first layer
-HINGE_W = 1.6
-H = 23.6           # outside height
+H = 24.6                         # outside height
+SEAM = 0.15                      # between tray and L
+C = 1.0                          # chamfer on all outside edges
+HINGE_T, HINGE_W = 0.2, 1.2      # one first layer
 
 R = HINGE_W / (math.pi / 2)      # radius of the folded hinge
-X0, X1 = -GAP - WALL, PCB_X + GAP + WALL
-YF = PCB_Y + GAP                 # front wall, inner face
-Y1 = YF + WALL                   # front wall, outer face
-YB = -GAP - WALL                 # back panel, outer face when folded
-YH = YB + R                      # floor and lid edges at the hinges
+XI0, XI1 = -GAP, PCB_X + GAP     # side walls, inner faces
+X0, X1 = XI0 - WALL, XI1 + WALL
+YF = PCB_Y + GAP                 # USB wall, inner face
+Y1 = YF + WALL
+YI, YB = -GAP, -GAP - WALL       # back panel, inner and outer faces
+YH = YB + R                      # floor edge at the hinge
 ZP, ZT = WALL + UNDER, WALL + UNDER + PCB_T
 ZL = H - WALL                    # lid, inner face
-M = WALL - HINGE_T               # 45 degree mitre
-BACK0 = YH - HINGE_W             # flat y of the back panel's lower edge
-BACK1 = BACK0 - (H - 2 * R)
-LID0 = BACK1 - HINGE_W
+TOP = ZL - SEAM                  # top of the tray walls
+USB_Z = ZT + MODULE_Z + 2.87
+SNAP_Y, SNAP_Z = (9, 16), ZL - 1.8
+LIP = 0.2                        # lip to side wall
 
 
-def flat_back(y, z):
-    return BACK0 + R - z, y - YB
-
-
-def flat_lid(y, z):
-    return LID0 + YH - y, H - z
-
-
-def folded(y, z):
-    return y, z
+def mm(*v):
+    return adsk.core.Point3D.create(*[i / 10 for i in v])
 
 
 class Part:
     def __init__(self, comp):
         self.c, self.body = comp, None
 
-    def prism(self, axis, pts, a, b, cut=False, new=False):
-        """Extrude a polygon along an axis from a to b. pts: (y,z) for x, (x,z) for y, (x,y) for z."""
+    def prism(self, axis, pts, a, b, cut=False, r=0):
+        """Extrude a polygon along an axis from a to b. pts: (y,z) for x, (x,z) for y, (x,y) for z. r rounds the corners."""
         c, V = self.c, adsk.core.ValueInput
         base = {'x': c.yZConstructionPlane, 'y': c.xZConstructionPlane, 'z': c.xYConstructionPlane}[axis]
         pi = c.constructionPlanes.createInput()
@@ -57,93 +52,122 @@ class Part:
         pl = c.constructionPlanes.add(pi)
         pl.isLightBulbOn = False
         sk = c.sketches.add(pl)
-        to3 = {'x': lambda p: (a, p[0], p[1]), 'y': lambda p: (p[0], a, p[1]), 'z': lambda p: (p[0], p[1], a)}[axis]
-        q = [sk.modelToSketchSpace(adsk.core.Point3D.create(*[v / 10 for v in to3(p)])) for p in pts]
+        to3 = {'x': lambda p: (a, *p), 'y': lambda p: (p[0], a, p[1]), 'z': lambda p: (*p, a)}[axis]
+        q = [sk.modelToSketchSpace(mm(*to3(p))) for p in pts]
         ln = sk.sketchCurves.sketchLines
-        first = prev = ln.addByTwoPoints(q[0], q[1])
+        lines = [ln.addByTwoPoints(q[0], q[1])]
         for p in q[2:]:
-            prev = ln.addByTwoPoints(prev.endSketchPoint, p)
-        ln.addByTwoPoints(prev.endSketchPoint, first.startSketchPoint)
+            lines.append(ln.addByTwoPoints(lines[-1].endSketchPoint, p))
+        lines.append(ln.addByTwoPoints(lines[-1].endSketchPoint, lines[0].startSketchPoint))
+        if r:
+            mid = [adsk.core.Point3D.create((l.startSketchPoint.geometry.x + l.endSketchPoint.geometry.x) / 2,
+                                            (l.startSketchPoint.geometry.y + l.endSketchPoint.geometry.y) / 2, 0) for l in lines]
+            for i in range(len(lines)):
+                sk.sketchCurves.sketchArcs.addFillet(lines[i - 1], mid[i - 1], lines[i], mid[i], r / 10)
         F = adsk.fusion.FeatureOperations
-        op = F.CutFeatureOperation if cut else F.NewBodyFeatureOperation if new or not self.body else F.JoinFeatureOperation
+        op = F.CutFeatureOperation if cut else F.JoinFeatureOperation if self.body else F.NewBodyFeatureOperation
         ei = c.features.extrudeFeatures.createInput(sk.profiles.item(0), op)
         ei.setDistanceExtent(False, V.createByReal((b - a) / 10))
-        if op != F.NewBodyFeatureOperation:
+        if self.body:
             ei.participantBodies = [self.body]
         f = c.features.extrudeFeatures.add(ei)
-        if op == F.NewBodyFeatureOperation:
+        if not self.body:
             self.body = f.bodies.item(0)
         sk.isVisible = False
 
     def box(self, x, y, z, cut=False):
         self.prism('x', [(y[0], z[0]), (y[1], z[0]), (y[1], z[1]), (y[0], z[1])], x[0], x[1], cut)
 
+    def window(self, axis, u, v, a, b, r):
+        self.prism(axis, [(u[0], v[0]), (u[1], v[0]), (u[1], v[1]), (u[0], v[1])], a, b, True, r)
 
-def make_box(p):
-    top = ZL - 0.1
-    p.prism('x', [(YH, 0), (Y1, 0), (Y1, WALL), (YH + M, WALL), (YH, HINGE_T)], X0, X1)
-    p.box((X0, X0 + WALL), (-0.1, Y1), (0, top))
-    p.box((X1 - WALL, X1), (-0.1, Y1), (0, top))
-    p.box((X0, X1), (YF, Y1), (0, top))
+    def chamfer(self, d, *tests):
+        """Chamfer the edges whose whole box passes one of the tests; a test gets (x0, y0, z0, x1, y1, z1)."""
+        col = adsk.core.ObjectCollection.create()
+        for e in self.body.edges:
+            b = e.boundingBox
+            v = [i * 10 for i in (*b.minPoint.asArray(), *b.maxPoint.asArray())]
+            if any(t(*v) for t in tests):
+                col.add(e)
+        ci = self.c.features.chamferFeatures.createInput2()
+        ci.chamferEdgeSets.addEqualDistanceChamferEdgeSet(col, adsk.core.ValueInput.createByReal(d / 10), False)
+        self.c.features.chamferFeatures.add(ci)
+
+
+def at(v, *targets):
+    return any(abs(v - t) < 0.01 for t in targets)
+
+
+def make_tray(p):
+    p.box((X0, X1), (YH, Y1), (0, TOP))
+    p.box((XI0, XI1), (YH - 1, YF), (WALL, H), True)
+    p.box((X0 - 1, X1 + 1), (YH - 1, YI + SEAM), (0.6, H), True)     # the back panel stands here
+    p.chamfer(C, lambda x0, y0, z0, x1, y1, z1: at(z1, 0) and not at(y1, YH),
+              lambda x0, y0, z0, x1, y1, z1: at(y0, Y1) and at(x0, x1) and at(x0, X0, X1) and z1 - z0 > 5)
     # Ledges under the board edges; the wide one takes the push on the terminal
-    p.box((-GAP, 1.3), (0.6, YF), (0, ZP))
-    p.box((-GAP, 27), (0.6, 2.2), (0, ZP))
-    p.box((-GAP, PCB_X + GAP), (21.6, YF), (0, ZP))
-    p.box((33.2, PCB_X + GAP), (0.6, YF), (0, ZP))
+    p.box((XI0 - .1, 1.3), (0.6, YF + .1), (WALL - .1, ZP))
+    p.box((XI0 - .1, 27), (0.6, 2.2), (WALL - .1, ZP))               # stops before the relay pins
+    p.box((XI0 - .1, XI1 + .1), (22.2, YF + .1), (WALL - .1, ZP))
+    p.box((33.2, XI1 + .1), (0.6, YF + .1), (WALL - .1, ZP))
     # Tabs over the front edge of the board
     for x in ((2, 8), (13, 18)):
         p.prism('x', [(YF + .1, ZT - .3), (YF, ZT - .2), (YF - .9, ZT + .7), (YF - .9, ZT + 1.3), (YF + .1, ZT + 1.3)], *x)
-    usb_z = ZT + MODULE_Z + 2.87
-    p.box((USB_X - 6.5, USB_X + 6.5), (YF - .5, Y1 + .5), (usb_z - 4, H), True)
-    p.box((X1 - WALL - .2, X1 + .5), (9.9, 20.6), (ZT + 4.9, ZT + 9.1), True)   # meter wires
-    p.box((X1 - WALL - .2, X1 + .5), (0.7, 9.1), (ZT - .2, ZT + 5.3), True)     # relay plug
-    p.box((22, 31), (YF - .5, Y1 + .5), (9.4, 12.35), True)                     # clip
-    p.box((X0 - .5, X0 + WALL + .2), (4, 6), (top - 2, H), True)                # optional antenna lead
-    # Cable-tie tab
-    p.box((X1 - .5, X1 + 7.5), (7.2, 24.8), (0, WALL))
-    for y in (8.2, 15.2, 22.2):
-        p.box((X1 + 2.5, X1 + 5.5), (y, y + 1.6), (-1, WALL + 1), True)
+    # USB shell, 0.4 mm around it
+    p.window('y', (USB_X - 4.87, USB_X + 4.87), (USB_Z - 2, USB_Z + 2), YF - .5, Y1 + .5, 1.99)
+    # Meter wires, relay plug
+    p.window('x', (10.2, 20.3), (ZT + 5.4, ZT + 8.4), XI1 - .3, X1 + .5, 1.49)
+    p.window('x', (1.05, 9.75), (ZT - .2, ZT + 5.2), XI1 - .3, X1 + .5, 0.8)
+    p.chamfer(0.5, lambda x0, y0, z0, x1, y1, z1: at(x0, X1) and y0 > 1 and y1 < 21 and z0 > 5 and z1 < 15)
+    # Snap grooves, and a lead-in for the lips
+    zg = SNAP_Z
+    for s, xi in ((-1, XI0), (1, XI1)):
+        p.prism('y', [(xi - s * .3, zg - .85), (xi, zg - .8), (xi + s * .55, zg - .15), (xi + s * .55, zg + .15),
+                      (xi, zg + .7), (xi - s * .3, zg + .75)], SNAP_Y[0] - 1.2, SNAP_Y[1] + .5, True)
+        p.prism('y', [(xi - s * .1, TOP - .5), (xi + s * .5, TOP + .1), (xi - s * .1, TOP + .1)], -1, YF, True)
+    # Thumb recess under the lid edge
+    p.window('y', (20.5, 32.5), (TOP - 2.2, TOP + 3), Y1 - .8, Y1 + .5, 1.5)
+    # Optional antenna lead: 0.4 mm skin to push out
+    p.window('x', (4.5, 8.5), (15.5, 19.5), X0 + .4, XI0 + .1, 1.99)
 
 
-def make_back(p, m):
-    def pr(pts, a, b):
-        p.prism('x', [m(*q) for q in pts], a, b)
-    pr([(YB, R), (YB, H - R), (YB + HINGE_T, H - R), (YB + WALL, H - R - M), (YB + WALL, R + M), (YB + HINGE_T, R)], X0, X1)
-    i = YB + WALL
-    pr([(i - .1, ZT + .2), (0.9, ZT + .2), (0.9, ZT + 1.4), (i - .1, ZT + 1.4)], 4, 24)  # holds the board down
-    for a in (-0.1, PCB_X - 0.9):
-        pr([(i - .1, 12), (0.9, 12), (0.9, 19), (i - .1, 19)], a, a + 1)
+def make_cover(p):
+    p.prism('x', [(YB, R), (YB, H), (Y1, H), (Y1, ZL), (YI, ZL), (YI, R)], X0, X1)
+    p.chamfer(C, lambda x0, y0, z0, x1, y1, z1: at(z0, H),
+              lambda x0, y0, z0, x1, y1, z1: at(z0, ZL) and at(z1, H) and at(y0, Y1) and at(y1, Y1),
+              lambda x0, y0, z0, x1, y1, z1: at(y1, YB) and z1 - z0 > 5)
+    # Stops behind and over the back edge of the board
+    p.prism('x', [(YI - .1, ZP + .1), (-.1, ZP + .1), (-.1, ZT + .2), (.9, ZT + .2), (.9, ZT + 1.4), (YI - .1, ZT + 1.4)], 4, 24)
+    # Lips inside the side walls, with the snap ridges
+    zs = SNAP_Z
+    for s, xi, z0 in ((-1, XI0, 9), (1, XI1, 12)):
+        xo = xi - s * LIP
+        a, b = sorted((xo, xo - s * 1.2))
+        p.prism('x', [(YI - .1, z0), (.3, z0), (1.3, z0 + 1), (1.3, ZL - 2.6), (21.7, ZL - 2.6), (22.5, ZL - 1.8),
+                      (22.5, ZL + .1), (YI - .1, ZL + .1)], a, b)
+        y0, y1 = SNAP_Y
+        p.prism('z', [(xo - s * .2, y0 - .2), (xo, y0), (xo + s * .65, y0 + .65), (xo + s * .65, y1 - .65), (xo, y1),
+                      (xo - s * .2, y1 + .2)], zs - .7, zs + .6)
+        for t, d in ((-1, .7), (1, .6)):
+            p.prism('y', [(xo, zs + t * d), (xo + s * .75, zs + t * (d - .75)), (xo + s * .75, zs + t * d)],
+                    y0 - 1, y1 + 1, True)
 
 
-def make_lid(p, m):
-    def pr(pts, a, b, cut=False):
-        p.prism('x', [m(*q) for q in pts], a, b, cut)
-    front = Y1 - .1
-    pr([(YH, H), (YH, H - HINGE_T), (YH + M, ZL), (front, ZL), (front, H)], X0, X1)
-    pr([(YF - .2, ZL - 1), (Y1 + 1, ZL - 1), (Y1 + 1, H + 1), (YF - .2, H + 1)], USB_X - 6.5, USB_X + 6.5, True)
-    for a in (-0.15, PCB_X - 0.85):
-        pr([(8, ZL + .1), (8, ZL - 1.2), (22, ZL - 1.2), (22, ZL + .1)], a, a + 1)
-    t = Y1 + .1
-    pr([(front - .1, H), (t + 1.2, H), (t + 1.2, 10.2), (t + 2.2, 9.2), (t + 2.2, 8.4), (t + .5, 8.4), (t + .1, 9.6),
-        (t - .8, 11.4), (t - .8, 11.8), (t, 12.2), (t, ZL), (front - .1, ZL)], 22.5, 30.5)
-
-
-def label(comp, body, text, x, y, h):
-    """Engrave on the lid's outer face, which is the print bed face."""
-    sk = comp.sketches.add(comp.xYConstructionPlane)
-    fy, _ = flat_lid(y, H)
-    P = lambda a, b: adsk.core.Point3D.create(a / 10, b / 10, 0)
+def label(p, text, y, h=3.2):
+    """Engrave on the lid, next to the terminals."""
+    c, A = p.c, adsk.core
+    pi = c.constructionPlanes.createInput()
+    pi.setByOffset(c.xYConstructionPlane, A.ValueInput.createByReal(H / 10))
+    pl = c.constructionPlanes.add(pi)
+    pl.isLightBulbOn = False
+    sk = c.sketches.add(pl)
     ti = sk.sketchTexts.createInput2(text, h / 10)
-    A = adsk.core
-    ti.setAsMultiLine(P(x - 20, fy - h), P(x, fy + h), A.HorizontalAlignments.RightHorizontalAlignment,
+    ti.setAsMultiLine(mm(15, y - h, 0), mm(X1 - 2.4, y + h, 0), A.HorizontalAlignments.RightHorizontalAlignment,
                       A.VerticalAlignments.MiddleVerticalAlignment, 0)
-    ti.isVerticalFlip = True
     ti.textStyle = adsk.fusion.TextStyles.TextStyleBold
-    tx = sk.sketchTexts.add(ti)
-    ei = comp.features.extrudeFeatures.createInput(tx, adsk.fusion.FeatureOperations.CutFeatureOperation)
-    ei.setDistanceExtent(False, adsk.core.ValueInput.createByReal(0.04))
-    ei.participantBodies = [body]
-    comp.features.extrudeFeatures.add(ei)
+    ei = c.features.extrudeFeatures.createInput(sk.sketchTexts.add(ti), adsk.fusion.FeatureOperations.CutFeatureOperation)
+    ei.setDistanceExtent(False, A.ValueInput.createByReal(-0.04))
+    ei.participantBodies = [p.body]
+    c.features.extrudeFeatures.add(ei)
     sk.isVisible = False
 
 
@@ -153,27 +177,40 @@ def new_comp(root, name):
     return o
 
 
-def build(root):
-    o = new_comp(root, 'Case print (flat)')
-    p = Part(o.component)
-    make_box(p)
-    p.box((X0, X1), (BACK0 - .01, YH + .01), (0, HINGE_T))
-    make_back(p, flat_back)
-    p.box((X0, X1), (LID0 - .01, BACK1 + .01), (0, HINGE_T))
-    make_lid(p, flat_lid)
-    p.body.name = 'case'
-    label(o.component, p.body, 'M1', 36.5, 17.8, 3.5)
-    label(o.component, p.body, 'M2', 36.5, 12.7, 3.5)
-    label(o.component, p.body, 'RELAY', 36.5, 4.9, 3.5)
+def flat_matrix():
+    """Folded frame to print bed for the cover: y' = YH - HINGE_W + R - z, z' = y - YB."""
+    m = adsk.core.Matrix3D.create()
+    V = adsk.core.Vector3D.create
+    m.setWithCoordinateSystem(mm(0, YH - HINGE_W + R, -YB), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
+    return m
 
-    f = new_comp(root, 'Case folded (check)')
-    parts = {}
-    for n, fn in (('box', make_box), ('back', lambda q: make_back(q, folded)), ('lid', lambda q: make_lid(q, folded))):
-        q = Part(f.component)
-        fn(q)
-        q.body.name = n
-        parts[n] = q.body
-    return o, f, parts
+
+def build(root):
+    f = new_comp(root, 'Case closed')
+    tray, cover = Part(f.component), Part(f.component)
+    make_tray(tray)
+    tray.body.name = 'tray'
+    make_cover(cover)
+    for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
+        label(cover, text, y)
+    cover.body.name = 'cover'
+
+    t = adsk.fusion.TemporaryBRepManager.get()
+    flat, lid = t.copy(tray.body), t.copy(cover.body)
+    t.transform(lid, flat_matrix())
+    X, Y = adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 1, 0)
+    y0, y1 = YH - HINGE_W - .5, YH + .5
+    strip = t.createBox(adsk.core.OrientedBoundingBox3D.create(
+        mm((X0 + X1) / 2, (y0 + y1) / 2, HINGE_T / 2), X, Y, (X1 - X0 - 2 * C) / 10, (y1 - y0) / 10, HINGE_T / 10))
+    U = adsk.fusion.BooleanTypes.UnionBooleanType
+    t.booleanOperation(flat, strip, U)
+    t.booleanOperation(flat, lid, U)
+    o = new_comp(root, 'Case print')
+    bf = o.component.features.baseFeatures.add()
+    bf.startEdit()
+    o.component.bRepBodies.add(flat, bf).name = 'case'
+    bf.finishEdit()
+    return f, o
 
 
 def run(_context: str):
