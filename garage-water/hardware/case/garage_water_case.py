@@ -135,6 +135,9 @@ def make_cover(p):
     p.chamfer(C, lambda x0, y0, z0, x1, y1, z1: at(z0, H),
               lambda x0, y0, z0, x1, y1, z1: at(z0, ZL) and at(z1, H) and at(y0, Y1) and at(y1, Y1),
               lambda x0, y0, z0, x1, y1, z1: at(y1, YB) and z1 - z0 > 5)
+    # Carry the tray's bottom side chamfers across the foot of the panel
+    for x, d in ((X0, 1), (X1, -1)):
+        p.prism('y', [(x - d * .5, C + .5), (x + d * (C + .5), -.5), (x - d * .5, -.5)], YB - .5, YI + .05, True)
     # Stops behind and over the back edge of the board
     p.prism('x', [(YI - .1, ZP + .1), (-.1, ZP + .1), (-.1, ZT + .2), (.9, ZT + .2), (.9, ZT + 1.4), (YI - .1, ZT + 1.4)], 4, 24)
     # Lips inside the side walls, with the snap ridges
@@ -194,6 +197,11 @@ def build(root):
     for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
         label(cover, text, y)
     cover.body.name = 'cover'
+    bent = Part(f.component)         # the folded hinge, for display and checks only
+    arc = [(YH - r * math.sin(a), R - r * math.cos(a)) for r, n in ((R, 1), (R - HINGE_T, -1))
+           for a in [math.pi / 2 * i / 12 for i in range(13)][::n]]
+    bent.prism('x', arc, X0 + C, X1 - C)
+    bent.body.name = 'hinge (bent)'
 
     t = adsk.fusion.TemporaryBRepManager.get()
     flat, lid = t.copy(tray.body), t.copy(cover.body)
