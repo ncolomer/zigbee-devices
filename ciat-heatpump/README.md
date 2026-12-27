@@ -12,20 +12,20 @@ Zigbee control and monitoring of a CIAT GeoCIAT Power 50HT heat pump, through it
 
 ## Target design
 
-The wall remote stays the thermostat: it keeps the target temperatures, the room measurement and the schedule. Home Assistant only overrides the mode.
+The wireless CIAT thermostat stays in charge: it keeps the target temperatures, the room measurement and the schedule. Home Assistant only overrides the mode.
 
 | Mode in Home Assistant | Card action | Status |
 |---|---|---|
-| `remote` (default) | Contact closed: the remote decides, as if no card were fitted | Documented input |
+| `thermostat` (default) | Contact closed: the thermostat decides, as if no card were fitted | Documented input |
 | `frost_protection` | Contact open: absence mode, room target `P170` (8-15 °C) | Documented input, polarity to test |
 | `eco`, `comfort` | None: no contact input selects them | Needs a data port (J9?) or the radio |
 
-The contact can only lower the heating. If the remote itself is set to absence, closing the contact does not bring comfort back.
+The contact can only lower the heating. If the thermostat itself is set to absence, closing the contact does not bring comfort back.
 
 One extension card inside the cabinet, held by pins soldered to its edge and screwed into J11 and J8:
 
 - XIAO ESP32C6, with a u.FL antenna lead routed out of the metal cabinet
-- relay on J11 2-3 (`P15` = `ABSENCE`), wired so that an unpowered card means `remote`
+- relay on J11 2-3 (`P15` = `ABSENCE`), wired so that an unpowered card means `thermostat`
 - changeover relay contact with a solder jumper, because the two manuals disagree on the polarity
 - J11 1-2 (load shedding) stays bridged
 - isolated RS485 receiver, transmit not connected (only if the visit finds a useful signal on J8 or J9)
@@ -36,7 +36,8 @@ The names follow the French fil pilote orders, as in Zigbee2MQTT's [`pilot_wire_
 
 | Item | Source |
 |---|---|
-| J11 2-3 with `P15` = `ABSENCE`: closed = the remote decides, open = absence mode | Manual, 5.6.2. The [user manual](https://ciat-nl-prod.azurewebsites.net/cache/1/products/n1089e_homeconnect.pdf), 7.3, says closed = absence |
+| J11 2-3 with `P15` = `ABSENCE`: closed = the thermostat decides, open = absence mode | Manual, 5.6.2. The [user manual](https://ciat-nl-prod.azurewebsites.net/cache/1/products/n1089e_homeconnect.pdf), 7.3, says closed = absence |
+| `P16` (ECO signal) is sent by the heat pump to CIAT fan coils, it is not an eco input | Manual, 5.3, and [CIAT HomeConnect page](http://www.ciat.com/rubrique/index/fra-habitat-individuel-Nos-produits-regulation-HOMECONNECT/3522) |
 | J11 1-2 closed = normal, open = stops what `P13` selects (`PAC`, `APPOINT` or both). Not active in absence mode | Manual, 5.6.1 |
 | Contact must suit 10 mA at 24 V | Manual, 5.6.1 |
 | Regulation board is 292 × 200 mm | Manual, 2.3.4 |
@@ -53,9 +54,9 @@ Manual: [CIAT N 15.18 B](https://www.prosynergie.fr/media/fichier/FICHIER_LIE_A_
 
 ## Open questions
 
-Answered by the [cabinet visit](visit-checklist.md):
+Answered by the [cabinet visit](visit-checklist.md) (in French):
 
 - Do J8 and J9 share the same bus, and does it carry a signal?
 - Exact pin spacing and room for the card
-- Polarity of J11 2-3, and what the remote shows while the contact forces absence mode
+- Polarity of J11 2-3, and what the thermostat shows while the contact forces absence mode
 - 5 V supply: a small DIN rail unit on the accessory terminals 1-3, or an external USB charger. Not the board's own low voltage, whose spare capacity is unknown

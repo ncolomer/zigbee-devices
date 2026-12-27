@@ -1,120 +1,144 @@
-# Cabinet visit checklist
+# Fiche de visite de la pompe à chaleur
 
-Goal: open the cabinet once, bring back everything needed to design the card, leave everything as it was. Allow about 2 hours, on a mild day, with any other heat source ready.
+But : ouvrir le coffret une seule fois, noter tout ce qu'il faut pour dessiner la carte, puis tout remettre comme avant.
 
-**The cabinet contains 400 V.** Everything inside is done with the breaker off. Live readings are taken outside, on wires led out of the closed cabinet.
+Compter environ 2 heures, un jour doux.
 
-## Bring
+**Danger : il y a du 400 V dans le coffret.** On ne met les mains dedans que disjoncteur coupé. Les mesures sous tension se font dehors, coffret fermé, au bout de fils qu'on a fait sortir.
 
-- [ ] Isolated USB-RS485 adapter, its 120 Ω termination **off**
-- [ ] Laptop on battery, charger unplugged, `listen.py --help` already run once
-- [ ] Multimeter, calipers or ruler, small flat screwdriver, phone
-- [ ] 8 insulated wires of about 1 m (0.5 mm²), with labels: J7-1 to J7-3, J8-1 to J8-3, J11-2, J11-3
-- [ ] 3 female jumper wires (Dupont, 2.54 mm) for J9, extended to about 1 m, labelled J9-1 to J9-3
-- [ ] Lever connectors: one separate connector per wire, plus one 2-way
-- [ ] Tape and cable ties
+« Thermostat » = le boîtier CIAT sans fil du salon.
 
-## 1. On the remote, before opening (photo of each screen)
+## À préparer
 
-- [ ] `P07`, `P11`, `P13`, `P15`, `P99`, `P170`, `P450`, `P460`
-- [ ] Current mode (eco, comfort or programme) and target temperatures
-- [ ] Alarm memory
+- [ ] Adaptateur USB-RS485 isolé, avec sa résistance de 120 Ω **désactivée**
+- [ ] Ordinateur portable sur batterie, chargeur débranché
+- [ ] Script essayé une fois à la maison : `uv run ciat-heatpump/tools/listen.py --help`
+- [ ] Multimètre, pied à coulisse ou règle, petit tournevis plat, téléphone
+- [ ] 8 fils isolés d'environ 1 m (0,5 mm²), étiquetés J7-1, J7-2, J7-3, J8-1, J8-2, J8-3, J11-2, J11-3
+- [ ] 3 fils Dupont femelles pour J9, rallongés à environ 1 m, étiquetés J9-1, J9-2, J9-3
+- [ ] Connecteurs à levier (type Wago) : un par fil, plus un double
+- [ ] Ruban isolant et colliers de serrage
 
-## 2. Breaker off
+## 1. Sur le thermostat, avant d'ouvrir
 
-1. Stop the heat pump on the remote, wait for the compressor to stop, then switch the breaker off. Do not switch it on and off repeatedly: timed power cycles start the radio pairing sequence.
-2. Open the cabinet, check with the multimeter that no voltage remains on the supply terminals, wait 5 minutes.
+Prendre en photo, sans rien changer :
 
-### Photos, before touching anything
+- [ ] Les paramètres `P07`, `P11`, `P13`, `P15`, `P99`, `P170`, `P450`, `P460`
+- [ ] Le mode en cours (éco, confort ou programme) et les températures réglées
+- [ ] La mémoire des alarmes
 
-- [ ] Whole cabinet, straight from the front
-- [ ] J7 to J13 from the front, with a ruler in the picture
-- [ ] J7, J8 and J11 from the side, showing the wire entries
-- [ ] J9 and J10 from above, with a ruler
-- [ ] The chips beside J9 and `W2`, close enough to read the markings
-- [ ] `W2`: which two of its three pins are bridged
-- [ ] J11: is a jumper fitted on 1-2? on 2-3?
-- [ ] J33, J45 and J46: any wires?
-- [ ] Accessory terminals and the free rail beside them
-- [ ] Cabinet walls and cable entries, for the antenna lead
+## 2. Couper le courant
 
-### Measurements
+1. Arrêter la pompe à chaleur sur le thermostat.
+2. Attendre l'arrêt du compresseur, puis couper le disjoncteur. Ne pas le couper et le remettre plusieurs fois de suite : cela peut lancer l'appairage radio.
+3. Ouvrir le coffret et attendre 5 minutes.
+4. Vérifier au multimètre qu'il n'y a plus de tension sur l'arrivée électrique.
 
-| Measurement | Value (mm) |
+## 3. Prendre les photos
+
+Avant de toucher à quoi que ce soit :
+
+- [ ] Le coffret entier, de face
+- [ ] Les borniers J7 à J13 de face, avec une règle sur la photo
+- [ ] J7, J8 et J11 de côté, pour voir l'entrée des fils
+- [ ] J9 et J10 vus de dessus, avec une règle
+- [ ] Les puces à côté de J9 et de `W2`, assez près pour lire les inscriptions
+- [ ] Le cavalier `W2` : quelles broches relie-t-il ?
+- [ ] J11 : y a-t-il un cavalier entre 1 et 2 ? entre 2 et 3 ?
+- [ ] J33, J45 et J46 : y a-t-il des fils ?
+- [ ] Le bornier numéroté et le rail libre à côté
+- [ ] Les parois et les passages de câbles, pour sortir l'antenne
+
+## 4. Mesurer
+
+| Mesure | mm |
 |---|---|
-| J11, first to last screw | |
-| J11 last screw to J8 first screw | |
-| Wire entry: width × height | |
-| Wire entry height above the metal plate | |
-| Board edge to first cable clip | |
-| Free plate beside J11/J8: width × height | |
-| Metal plate to closed cover | |
-| J9, first to last pin | |
-| Free length of rail beside the accessory terminals | |
+| J11 : de la première à la dernière vis | |
+| De la dernière vis de J11 à la première vis de J8 | |
+| Trou d'entrée des fils : largeur × hauteur | |
+| Hauteur de ce trou au-dessus de la tôle | |
+| Du bord de la carte au premier serre-câble | |
+| Place libre à côté de J11 et J8 : largeur × hauteur | |
+| De la tôle au capot fermé | |
+| J9 : de la première à la dernière broche | |
+| Longueur de rail libre | |
 
-### Multimeter in continuity mode
+Multimètre en mode « bip » (continuité), noter ce qui bipe :
 
-| Check | Result |
+| Test | Résultat |
 |---|---|
-| J8-1, J8-2, J8-3 to each pin of J9 | |
-| J8-1, J8-2, J8-3 to each pin of J7 | |
-| J8-3 and each pin of J9 to earth | |
+| Chaque borne de J8 avec chaque broche de J9 | |
+| Chaque borne de J8 avec chaque borne de J7 | |
+| J8-3, puis chaque broche de J9, avec la terre | |
 
-### Wires
+## 5. Brancher les fils
 
-3. Connect J7, J8 and J9 wires, and J11-2 and J11-3. Leave the J11 1-2 jumper in place. On J9, check that no bare metal is exposed.
-4. Lead the wires out away from the power cables and tie them. Each free end goes in its own connector. If 2-3 had a jumper, join J11-2 and J11-3 in the 2-way connector.
-5. Close the cabinet.
+1. Brancher les fils sur J7, J8, J9, J11-2 et J11-3. Laisser le cavalier de J11 entre 1 et 2.
+2. Sur J9, vérifier qu'aucun métal ne dépasse.
+3. Faire sortir les fils loin des câbles de puissance et les attacher.
+4. Mettre chaque bout de fil dans son propre connecteur. S'il y avait un cavalier entre J11-2 et J11-3, relier ces deux fils avec le connecteur double.
+5. Refermer le coffret.
 
-## 3. Breaker on, voltages
+## 6. Remettre le courant et mesurer les tensions
 
-Start the heat pump. The remote can show "Défaut sonde extérieure" for up to 30 minutes. This is normal with the wireless sensor.
+Redémarrer la pompe à chaleur. Le thermostat peut afficher « Défaut sonde extérieure » pendant 30 minutes : c'est normal.
 
-For J7, J8 and J9, measure outside the cabinet, in DC then AC:
+Mesurer au bout des fils, en continu (DC) puis en alternatif (AC) :
 
-| Port | 1-earth | 2-earth | 3-earth | 1-2 | 1-3 | 2-3 |
+| Bornier | 1-terre | 2-terre | 3-terre | 1-2 | 1-3 | 2-3 |
 |---|---|---|---|---|---|---|
 | J7 | | | | | | |
 | J8 | | | | | | |
 | J9 | | | | | | |
 
-- **More than 25 V to earth on any wire except a steady 24 V DC supply:** breaker off, stop there.
-- **A pair with more than 5 V DC:** one of the two wires is a supply. Keep it isolated and never connect it to the adapter.
-- **A data pair** shows less than 5 V between its two wires. Only such a pair may go to the adapter.
+- **Plus de 25 V avec la terre** (sauf du 24 V continu bien stable) : couper le disjoncteur et arrêter là.
+- **Plus de 5 V continu entre deux fils** : l'un des deux est une alimentation. Ne pas brancher ces deux fils sur l'adaptateur.
+- **Moins de 5 V entre deux fils** : on peut les brancher sur l'adaptateur.
 
-## 4. Listen
+## 7. Écouter
 
-J8 first (J8-1 to A, J8-2 to B), then the data pair of J9. Two wires only.
+Le script écoute seulement, il n'envoie rien. Ne brancher que deux fils à la fois.
 
-```bash
-uv run ciat-heatpump/tools/listen.py scan /dev/cu.usbserial-XXXX
-```
+1. Brancher J8-1 sur A et J8-2 sur B.
+2. Lancer la recherche (environ 5 minutes) :
 
-A scan takes about 5 minutes. If it is silent, swap A and B and scan again. If a setting stands out, record 20 minutes with it:
+   ```bash
+   uv run ciat-heatpump/tools/listen.py scan /dev/cu.usbserial-XXXX
+   ```
 
-```bash
-uv run ciat-heatpump/tools/listen.py record /dev/cu.usbserial-XXXX --baud 9600 --parity N --seconds 1200
-```
+3. Si rien n'apparaît, inverser A et B et recommencer.
+4. Faire pareil avec les deux fils de données de J9.
+5. Si un réglage donne des résultats, enregistrer 20 minutes avec ses valeurs :
 
-While recording, note the time of each action on the remote: eco, comfort, target changed by 0.5 °C and back, parameters opened. Note compressor starts too.
+   ```bash
+   uv run ciat-heatpump/tools/listen.py record /dev/cu.usbserial-XXXX --baud 9600 --parity N --seconds 1200
+   ```
 
-Silence everywhere is also a result: the card then only needs the relay.
+6. Pendant l'enregistrement, passer d'éco à confort sur le thermostat, changer la température de 0,5 °C puis la remettre, ouvrir les paramètres. **Noter l'heure de chaque action**, et celle des démarrages du compresseur.
 
-## 5. Frost mode test (optional, only if agreed beforehand)
+Si tout reste silencieux, c'est aussi une réponse utile.
 
-This changes a setting on the running heat pump. It shows the real polarity of J11 2-3.
+## 8. Essai du mode hors-gel (facultatif)
 
-1. Join J11-2 and J11-3. Set `P15` to `ABSENCE`, then `P99` back to `OUI`.
-2. Does the remote still control eco and comfort? Photo.
-3. Separate the two wires. What does the remote show? Can its mode still be changed? Photo.
-4. Join them again. Does the previous mode come back by itself?
-5. Set `P15` back to its first value, then `P99` to `OUI`.
+À faire seulement si on l'a décidé avant : on change un réglage de la pompe à chaleur, puis on le remet.
 
-If the result is reversed (joined = absence), note it: the card supports both.
+1. Relier J11-2 et J11-3.
+2. Mettre `P15` sur `ABSENCE`, puis `P99` sur `OUI`.
+3. Le thermostat permet-il toujours de choisir éco et confort ? Photo.
+4. Séparer les deux fils. Qu'affiche le thermostat ? Photo.
+5. Relier à nouveau les deux fils. Le mode d'avant revient-il tout seul ?
+6. Remettre `P15` à sa valeur de départ, puis `P99` sur `OUI`.
 
-## 6. Put everything back
+Si c'est l'inverse (fils reliés = hors-gel), le noter : la carte saura gérer les deux cas.
 
-1. Stop the heat pump, breaker off, open, check for no voltage.
-2. Remove all added wires. Compare J11 and `W2` jumpers with the photos.
-3. Close, breaker on, start the heat pump.
-4. Check: `P15` as in step 1, `P99` = `OUI`, same mode and targets, compressor starts, no alarm, outdoor temperature back within 30 minutes.
+## 9. Tout remettre en place
+
+1. Arrêter la pompe à chaleur, couper le disjoncteur, ouvrir, vérifier l'absence de tension.
+2. Retirer tous les fils ajoutés.
+3. Comparer les cavaliers de J11 et `W2` avec les photos.
+4. Refermer, remettre le courant, redémarrer.
+5. Vérifier :
+   - [ ] `P15` a sa valeur de départ et `P99` est sur `OUI`
+   - [ ] Le mode et les températures sont les mêmes qu'avant
+   - [ ] Le compresseur démarre et il n'y a pas d'alarme
+   - [ ] La température extérieure est revenue après 30 minutes
