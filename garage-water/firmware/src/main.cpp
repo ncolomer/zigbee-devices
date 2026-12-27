@@ -20,7 +20,7 @@
 #define EP_METER_1              2
 #define EP_METER_2              3
 
-/* GPIO definitions — XIAO ESP32-C6 + Grove Shield */
+/* GPIO definitions — XIAO ESP32-C6 + carrier PCB */
 #define RELAY_PIN               D4           // module on high-level trigger: ON/grid = HIGH (energized), OFF/tank = LOW (de-energized)
 #define BUTTON_PIN              BOOT_PIN     // GPIO9 onboard boot button (factory reset)
 #define LED_PIN                 LED_BUILTIN

@@ -1,0 +1,31 @@
+# Garage Water carrier PCB
+
+Carries a XIAO ESP32C6 on two 1×7 sockets, with the USB port at the edge marked `USB`. Powered over USB-C.
+
+| Connector | Pins                             | XIAO pin                 |
+|-----------|----------------------------------|--------------------------|
+| J1        | M1, GND, M2, GND (reed switches) | M1 → D1, M2 → D2         |
+| J3        | 3V3, GND, IN (relay module)      | IN → D4                  |
+
+## Design limits
+
+| Item | Limit | On this board |
+|------|-------|---------------|
+| Meter input LOW | ≤ 0.825 V (0.25 × VDD) [1] | 0.63 V with the reed closed (1 kΩ against 4.7 kΩ ∥ 45 kΩ internal pull-up) |
+| Meter input HIGH | ≥ 2.475 V (0.75 × VDD) [1] | 3.3 V with the reed open |
+| Meter and relay pins | must not be strapping pins: GPIO4, 5, 8, 9, 15 [1] | GPIO1, 2 and 22 |
+| 3V3 supply | 1 A, SGM6029C regulator with ≥ 2.3 V in [2][3] | about 0.43 A peak: 305 mA Zigbee TX at 20 dBm [1] + about 120 mA relay coil (estimate) |
+| GPIO source current | 20 mA default drive, 40 mA typical at maximum drive [1] | about 1.9 mA into the relay module (R5 = 100 Ω) |
+
+**Relay module:** no manufacturer datasheet was found for the BESTEP JQC3F-03VDC-C board. The
+current comes from a [traced schematic of a similar module](https://k6jca.blogspot.com/2022/05/schematic-amazon-relay-module-1-channel.html):
+IN feeds the optocoupler LED and 1 kΩ to GND with the jumper on High, so (3.3 V − 1.2 V) / (1 kΩ + R5).
+Check it on the real module before ordering.
+
+**J1 footprint:** drawn from the [Kefa KF141R-2.54 datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF141R-2-54-4P_C475126.pdf) (LCSC C475126).
+
+[1]: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf "ESP32-C6 datasheet v1.6"
+[2]: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/XIAO-ESP32-C6_v1.0_SCH_PDF_24028.pdf "XIAO ESP32C6 schematic v1.0"
+[3]: https://www.sg-micro.com/rect/assets/3323f5dc-718f-4b81-b820-398ddb702989/SGM6029.pdf "SGM6029 datasheet"
+
+Sources: [ESP32-C6 datasheet v1.6][1] (pin notes, tables 5-4 and 5-9), [XIAO ESP32C6 schematic v1.0][2], [SGM6029 datasheet][3].

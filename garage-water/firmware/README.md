@@ -1,12 +1,12 @@
 # Garage Water
 
 Mains-powered Zigbee **router** for a garage water console. Drop-in replacement for a
-ptvo.info `garage.water` firmware, reimplemented on a Seeed XIAO ESP32-C6 with a Grove
-Shield. It selects the water source with a relay and totals two water meters.
+ptvo.info `garage.water` firmware, reimplemented on a Seeed XIAO ESP32-C6 with a
+[carrier PCB](../hardware/README.md). It selects the water source with a relay and totals two water meters.
 
 ## Hardware
 
-- **Board**: Seeed Studio XIAO ESP32C6 + Grove Shield for XIAO
+- **Board**: Seeed Studio XIAO ESP32C6 + [carrier PCB](../hardware/README.md) (same pins as the former Grove Shield)
 - **Power**: mains via USB-C (no battery) — always awake, no deep sleep
 - **Relay**: 3.3V-piloted module (3 V coil, e.g. JQC3F-03VDC) with the trigger jumper on **High**: energized on HIGH
 
@@ -15,8 +15,8 @@ Shield. It selects the water source with a relay and totals two water meters.
 | Function            | Pin  | GPIO   | Notes                                              |
 |---------------------|------|--------|----------------------------------------------------|
 | Relay control       | D4   | 22     | ON/grid = HIGH (energized), OFF/tank = LOW         |
-| Water meter 1 pulse | D1   | 1      | internal pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
-| Water meter 2 pulse | D2   | 2      | internal pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
+| Water meter 1 pulse | D1   | 1      | internal + 4.7 kΩ carrier pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
+| Water meter 2 pulse | D2   | 2      | internal + 4.7 kΩ carrier pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
 | Factory reset       | BOOT | 9      | onboard button, hold 3 s                           |
 | Status LED          | —    | 15     | pairing / activity feedback                        |
 | Spare               | D0, D7 | 0, 17 | unused                                            |
