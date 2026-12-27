@@ -36,6 +36,7 @@ The names follow the French fil pilote orders, as in Zigbee2MQTT's [`pilot_wire_
 
 | Item | Source |
 |---|---|
+| This unit only heats: no cooling, no domestic hot water, so J11 2-3 is free for `ABSENCE` | Owner |
 | J11 2-3 with `P15` = `ABSENCE`: closed = the thermostat decides, open = absence mode | Manual, 5.6.2. The [user manual](https://ciat-nl-prod.azurewebsites.net/cache/1/products/n1089e_homeconnect.pdf), 7.3, says closed = absence |
 | `P16` (ECO signal) is sent by the heat pump to CIAT fan coils, it is not an eco input | Manual, 5.3, and [CIAT HomeConnect page](http://www.ciat.com/rubrique/index/fra-habitat-individuel-Nos-produits-regulation-HOMECONNECT/3522) |
 | J11 1-2 closed = normal, open = stops what `P13` selects (`PAC`, `APPOINT` or both). Not active in absence mode | Manual, 5.6.1 |
@@ -54,7 +55,7 @@ Manual: [CIAT N 15.18 B](https://www.prosynergie.fr/media/fichier/FICHIER_LIE_A_
 
 ## Open questions
 
-Answered by the [cabinet visit](visit-checklist.md) (in French):
+Answered by [visit 1](visit-1-checklist.md) (photos and measurements, breaker off) and [visit 2](visit-2-checklist.md) (listening, needs the USB-RS485 adapter), both in French:
 
 - Do J8 and J9 share the same bus, and does it carry a signal?
 - Exact pin spacing and room for the card
