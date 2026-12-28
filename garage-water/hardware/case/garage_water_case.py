@@ -34,15 +34,13 @@ TOP = ZL - SEAM                  # top of the tray walls
 USB_Z = ZT + MODULE_Z + 2.87
 SNAP_Y, SNAP_Z = (9, 16), ZL - 1.8
 LIP = 0.2                        # lip to side wall
-# Light pipes: 1.75 mm transparent filament from the USB wall to above the XIAO's LEDs, 4.2 mm from its edge.
-# Tilted to pass between the USB shell and the soldered pins.
-PIPE_R, PIPE_HOLE_R = 0.875, 0.95
-PIPE_Z = USB_Z + 0.15            # clears the buttons below
-PIPE_END_Y = 19.2
-
-
-def pipe_x(side, y):
-    return USB_X + side * (5.5 + 0.19 * (y - 19.57))
+# Finger buttons: springy tabs in the lid, each with two pieces of 1.75 mm filament.
+# One reaches down to a XIAO button (RESET left, BOOT right), the other is a light pipe above the LED next to it.
+FIL_R = 0.875
+BTN, LED = (5.93, 22.2), (5.6, 19.57)        # from the USB centre line, and y
+BTN_Z = ZT + MODULE_Z + 1.98                 # top of the XIAO buttons
+TAB_X, TAB_Y = (3.09, 8.29), (12.6, 23.6)    # tab, from the USB centre line; it bends near the low y end
+TAB_T, TAB_UP, SLIT = 0.9, 0.8, 0.5          # thickness where it bends, height above the lid, gap around
 
 
 def mm(*v):
@@ -104,17 +102,6 @@ class Part:
         self.c.features.chamferFeatures.add(ci)
 
 
-def cylinder(p, side, y0, y1, r):
-    """Body along the axis of a light pipe."""
-    b = adsk.fusion.TemporaryBRepManager.get().createCylinderOrCone(
-        mm(pipe_x(side, y0), y0, PIPE_Z), r / 10, mm(pipe_x(side, y1), y1, PIPE_Z), r / 10)
-    bf = p.c.features.baseFeatures.add()
-    bf.startEdit()
-    p.c.bRepBodies.add(b, bf)
-    bf.finishEdit()
-    return bf.bodies.item(0)
-
-
 def at(v, *targets):
     return any(abs(v - t) < 0.01 for t in targets)
 
@@ -135,13 +122,6 @@ def make_tray(p):
         p.prism('x', [(YF + .1, ZT - .3), (YF, ZT - .2), (YF - .9, ZT + .7), (YF - .9, ZT + 1.3), (YF + .1, ZT + 1.3)], *x)
     # USB shell, 0.4 mm around it
     p.window('y', (USB_X - 4.87, USB_X + 4.87), (USB_Z - 2, USB_Z + 2), YF - .5, Y1 + .5, 1.99)
-    # Light pipes either side of it
-    for side in (-1, 1):
-        col = adsk.core.ObjectCollection.create()
-        col.add(cylinder(p, side, YF - .4, Y1 + 1, PIPE_HOLE_R))
-        ci = p.c.features.combineFeatures.createInput(p.body, col)
-        ci.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
-        p.c.features.combineFeatures.add(ci)
     # Meter wires, relay plug
     p.window('x', (10.2, 20.3), (ZT + 5.4, ZT + 8.4), XI1 - .3, X1 + .5, 1.49)
     p.window('x', (1.05, 9.75), (ZT - .2, ZT + 5.2), XI1 - .3, X1 + .5, 0.8)
@@ -183,8 +163,39 @@ def make_cover(p):
                     y0 - 1, y1 + 1, True)
 
 
-def label(p, text, y, h=3.2):
-    """Engrave on the lid, next to the terminals."""
+def cylinder(p, x, y, z0, z1, name):
+    b = adsk.fusion.TemporaryBRepManager.get().createCylinderOrCone(mm(x, y, z0), FIL_R / 10, mm(x, y, z1), FIL_R / 10)
+    bf = p.c.features.baseFeatures.add()
+    bf.startEdit()
+    p.c.bRepBodies.add(b, bf)
+    bf.finishEdit()
+    b = bf.bodies.item(0)
+    b.name = name
+    return b
+
+
+def make_buttons(p):
+    for s in (-1, 1):
+        x0, x1 = sorted(USB_X + s * v for v in TAB_X)
+        y0, y1 = TAB_Y
+        z = (ZL - 1, H + 1)
+        # Raised pad, sloped at the bottom to print without support
+        p.prism('x', [(17.2, H - .1), (18.1, H + TAB_UP), (y1 - .4, H + TAB_UP), (y1, H + TAB_UP - .4), (y1, H - .1)], x0, x1)
+        p.box((x0 - SLIT, x0), (y0, y1 + .6), z, True)
+        p.box((x1, x1 + SLIT), (y0, y1 + .6), z, True)
+        p.box((x0 - SLIT, x1 + SLIT), (y1, y1 + .6), z, True)
+        # Thinner on the inside where it bends
+        p.prism('x', [(12.2, ZL - .1), (13, H - TAB_T), (16.2, H - TAB_T), (17, ZL - .1)], x0 - SLIT, x1 + SLIT, True)
+        for x, y in (BTN, LED):
+            col = adsk.core.ObjectCollection.create()
+            col.add(cylinder(p, USB_X + s * x, y, ZL - 1, H + 2, 'hole'))
+            ci = p.c.features.combineFeatures.createInput(p.body, col)
+            ci.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
+            p.c.features.combineFeatures.add(ci)
+
+
+def label(p, text, y, h=3.2, x=None):
+    """Engrave on the lid, next to the terminals or centred on x."""
     c, A = p.c, adsk.core
     pi = c.constructionPlanes.createInput()
     pi.setByOffset(c.xYConstructionPlane, A.ValueInput.createByReal(H / 10))
@@ -192,7 +203,9 @@ def label(p, text, y, h=3.2):
     pl.isLightBulbOn = False
     sk = c.sketches.add(pl)
     ti = sk.sketchTexts.createInput2(text, h / 10)
-    ti.setAsMultiLine(mm(15, y - h, 0), mm(X1 - 2.4, y + h, 0), A.HorizontalAlignments.RightHorizontalAlignment,
+    xa, xb = (x - 5.5, x + 5.5) if x else (15, X1 - 2.4)
+    al = A.HorizontalAlignments
+    ti.setAsMultiLine(mm(xa, y - h, 0), mm(xb, y + h, 0), al.CenterHorizontalAlignment if x else al.RightHorizontalAlignment,
                       A.VerticalAlignments.MiddleVerticalAlignment, 0)
     ti.textStyle = adsk.fusion.TextStyles.TextStyleBold
     ei = c.features.extrudeFeatures.createInput(sk.sketchTexts.add(ti), adsk.fusion.FeatureOperations.CutFeatureOperation)
@@ -240,9 +253,12 @@ def build(root):
     tray, cover = Part(ot.component), Part(oc.component)
     make_tray(tray)
     tray.body.name = 'tray'
-    for side in (-1, 1):
-        cylinder(tray, side, PIPE_END_Y, Y1, PIPE_R).name = 'light pipe (filament, not printed)'
     make_cover(cover)
+    make_buttons(cover)
+    for side, text in ((-1, 'RST'), (1, 'BOOT')):
+        label(cover, text, 9.6, 2.6, USB_X + side * sum(TAB_X) / 2)
+        cylinder(cover, USB_X + side * BTN[0], BTN[1], BTN_Z + .1, H + TAB_UP, 'button pin (filament, not printed)')
+        cylinder(cover, USB_X + side * LED[0], LED[1], BTN_Z + .7, H + TAB_UP, 'light pipe (filament, not printed)')
     for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
         label(cover, text, y)
     cover.body.name = 'cover'

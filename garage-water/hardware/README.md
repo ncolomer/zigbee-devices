@@ -24,6 +24,18 @@ Check it on the real module before ordering.
 
 **J1 footprint:** drawn from the [Kefa KF141R-2.54 datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF141R-2-54-4P_C475126.pdf) (LCSC C475126).
 
+## Case
+
+One PETG piece in `case/`, printed flat without supports. The `RST` and `BOOT` tabs in the lid press the XIAO's
+buttons. Each tab takes two pieces of 1.75 mm filament, flush with the top of the tab:
+
+| Hole | Filament | Length | Below the lid |
+|------|----------|--------|---------------|
+| Nearest the USB edge | any, presses the button | 6.5 mm | 4.1 mm (0.1 mm above the button) |
+| Other | transparent, light pipe for the LED | 5.9 mm | 3.5 mm |
+
+Left LED: charge. Right LED: status. Not test-printed yet.
+
 [1]: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf "ESP32-C6 datasheet v1.6"
 [2]: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/XIAO-ESP32-C6_v1.0_SCH_PDF_24028.pdf "XIAO ESP32C6 schematic v1.0"
 [3]: https://www.sg-micro.com/rect/assets/3323f5dc-718f-4b81-b820-398ddb702989/SGM6029.pdf "SGM6029 datasheet"
