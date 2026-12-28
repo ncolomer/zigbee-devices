@@ -34,6 +34,9 @@ buttons. Each tab takes two pieces of 1.75 mm filament:
 | Blind, on the inside | black or any color, glued in, presses the button | 5.4 mm | 4 mm (0.2 mm above the button) |
 | Through | transparent, light pipe for the LED, flush with the top of the tab | 5.9 mm | 3.5 mm |
 
+Wire J1 with the lid open: its push buttons are under the lid. Pass the wires (stripped 11 mm) through the slot first.
+The relay plug (J3) fits through its opening with the lid closed.
+
 Left LED: charge. Right LED: status. Not test-printed yet.
 
 [1]: https://documentation.espressif.com/esp32-c6_datasheet_en.pdf "ESP32-C6 datasheet v1.6"

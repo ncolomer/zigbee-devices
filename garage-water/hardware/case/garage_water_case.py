@@ -124,8 +124,8 @@ def make_tray(p):
         p.prism('x', [(YF + .1, ZT - .3), (YF, ZT - .2), (YF - .9, ZT + .7), (YF - .9, ZT + 1.3), (YF + .1, ZT + 1.3)], *x)
     # USB shell, 0.4 mm around it
     p.window('y', (USB_X - 4.87, USB_X + 4.87), (USB_Z - 2, USB_Z + 2), YF - .5, Y1 + .5, 1.99)
-    # Meter wires, relay plug
-    p.window('x', (10.2, 20.3), (ZT + 5.4, ZT + 8.4), XI1 - .3, X1 + .5, 1.49)
+    # Meter wires: slot centred on the KF141R's four holes (y 11.75 to 19.37, 6.78 above the board). Relay plug.
+    p.window('x', (10.2, 20.92), (ZT + 5.28, ZT + 8.28), XI1 - .3, X1 + .5, 1.49)
     p.window('x', (1.05, 9.75), (ZT - .2, ZT + 5.2), XI1 - .3, X1 + .5, 0.8)
     p.chamfer(0.5, lambda x0, y0, z0, x1, y1, z1: at(x0, X1) and y0 > 1 and y1 < 21 and z0 > 5 and z1 < 15)
     # Snap grooves, and a lead-in for the lips
