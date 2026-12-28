@@ -34,6 +34,15 @@ TOP = ZL - SEAM                  # top of the tray walls
 USB_Z = ZT + MODULE_Z + 2.87
 SNAP_Y, SNAP_Z = (9, 16), ZL - 1.8
 LIP = 0.2                        # lip to side wall
+# Light pipes: 1.75 mm transparent filament from the USB wall to above the XIAO's LEDs, 4.2 mm from its edge.
+# Tilted to pass between the USB shell and the soldered pins.
+PIPE_R, PIPE_HOLE_R = 0.875, 0.95
+PIPE_Z = USB_Z + 0.15            # clears the buttons below
+PIPE_END_Y = 19.2
+
+
+def pipe_x(side, y):
+    return USB_X + side * (5.5 + 0.19 * (y - 19.57))
 
 
 def mm(*v):
@@ -95,6 +104,17 @@ class Part:
         self.c.features.chamferFeatures.add(ci)
 
 
+def cylinder(p, side, y0, y1, r):
+    """Body along the axis of a light pipe."""
+    b = adsk.fusion.TemporaryBRepManager.get().createCylinderOrCone(
+        mm(pipe_x(side, y0), y0, PIPE_Z), r / 10, mm(pipe_x(side, y1), y1, PIPE_Z), r / 10)
+    bf = p.c.features.baseFeatures.add()
+    bf.startEdit()
+    p.c.bRepBodies.add(b, bf)
+    bf.finishEdit()
+    return bf.bodies.item(0)
+
+
 def at(v, *targets):
     return any(abs(v - t) < 0.01 for t in targets)
 
@@ -115,6 +135,13 @@ def make_tray(p):
         p.prism('x', [(YF + .1, ZT - .3), (YF, ZT - .2), (YF - .9, ZT + .7), (YF - .9, ZT + 1.3), (YF + .1, ZT + 1.3)], *x)
     # USB shell, 0.4 mm around it
     p.window('y', (USB_X - 4.87, USB_X + 4.87), (USB_Z - 2, USB_Z + 2), YF - .5, Y1 + .5, 1.99)
+    # Light pipes either side of it
+    for side in (-1, 1):
+        col = adsk.core.ObjectCollection.create()
+        col.add(cylinder(p, side, YF - .4, Y1 + 1, PIPE_HOLE_R))
+        ci = p.c.features.combineFeatures.createInput(p.body, col)
+        ci.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
+        p.c.features.combineFeatures.add(ci)
     # Meter wires, relay plug
     p.window('x', (10.2, 20.3), (ZT + 5.4, ZT + 8.4), XI1 - .3, X1 + .5, 1.49)
     p.window('x', (1.05, 9.75), (ZT - .2, ZT + 5.2), XI1 - .3, X1 + .5, 0.8)
@@ -213,6 +240,8 @@ def build(root):
     tray, cover = Part(ot.component), Part(oc.component)
     make_tray(tray)
     tray.body.name = 'tray'
+    for side in (-1, 1):
+        cylinder(tray, side, PIPE_END_Y, Y1, PIPE_R).name = 'light pipe (filament, not printed)'
     make_cover(cover)
     for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
         label(cover, text, y)
