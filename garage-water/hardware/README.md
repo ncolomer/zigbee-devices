@@ -27,12 +27,12 @@ Check it on the real module before ordering.
 ## Case
 
 One PETG piece in `case/`, printed flat without supports. The `RST` and `BOOT` tabs in the lid press the XIAO's
-buttons. Each tab takes two pieces of 1.75 mm filament, flush with the top of the tab:
+buttons. Each tab takes two pieces of 1.75 mm filament:
 
 | Hole | Filament | Length | Below the lid |
 |------|----------|--------|---------------|
-| Nearest the USB edge | black or any color, presses the button | 6.5 mm | 4.1 mm (0.1 mm above the button) |
-| Other | transparent, light pipe for the LED | 5.9 mm | 3.5 mm |
+| Blind, on the inside | black or any color, glued in, presses the button | 5.4 mm | 4 mm (0.2 mm above the button) |
+| Through | transparent, light pipe for the LED, flush with the top of the tab | 5.9 mm | 3.5 mm |
 
 Left LED: charge. Right LED: status. Not test-printed yet.
 
