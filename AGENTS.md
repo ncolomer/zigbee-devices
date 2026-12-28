@@ -112,28 +112,31 @@ Use the **GitHub MCP** to search and fetch code from these repositories. Adapt p
 
 ## Project Structure
 
-Each firmware project should follow this structure:
+Each project should follow this structure:
 ```
 project-name/
-├── platformio.ini
-├── src/
-│   └── main.cpp
-├── z2m-external-converter/   # Zigbee2MQTT external converter (if needed)
-└── hardware/                 # KiCad schematic/PCB project, if hardware is co-located
+├── firmware/
+│   ├── platformio.ini
+│   ├── src/
+│   │   └── main.cpp
+│   └── z2m-external-converter/   # Zigbee2MQTT external converter (if needed)
+└── hardware/                     # KiCad schematic/PCB project, if hardware is co-located
+    ├── README.md                 # connectors, pins, electrical limits with their sources
     ├── project-name.kicad_pro
     ├── project-name.kicad_sch
     ├── project-name.kicad_pcb
-    ├── fp-lib-table           # project-local footprint library table
-    ├── sym-lib-table          # project-local symbol library table
+    ├── fp-lib-table              # project-local footprint library table
+    ├── sym-lib-table             # project-local symbol library table
+    ├── jlcpcb-cpl-corrections.json  # CPL position/rotation fixes, if needed
     ├── 3dmodels/
     ├── datasheets/
-    ├── fab_export/            # BOM, positions, gerbers for assembly
-    └── jlcpcb/                # JLCPCB plugin exports, if used
+    ├── fab_export/               # BOM, positions, gerbers for assembly
+    └── case/                     # 3D-printed case: Fusion script, STL, STEP
 ```
 
-See `garage-console/hardware` for the established reference layout.
+See `garage-console/hardware` for the established reference layout. `contact-sensor` and `water-meter` still use the older flat layout, with `platformio.ini` and `src/` at the project root.
 
-Shared libraries live in `libraries/` at the repo root and are referenced via `lib_extra_dirs = ../libraries` in each project's `platformio.ini`.
+Shared libraries live in `libraries/` at the repo root and are referenced via `lib_extra_dirs = ../../libraries` in each project's `platformio.ini`.
 
 ## PlatformIO Configuration Guidelines
 
@@ -223,6 +226,7 @@ nvs.end();
 
 Hardware design files live alongside firmware in each project's `hardware/` folder (see `garage-console/hardware` for the established pattern). All PCB projects target **KiCad 10** and are edited through the **Copperpour MCP server** — never a different KiCad version or a bare `kicad-cli`/GUI workflow without it. Explore Copperpour's own tool catalog at runtime (it's self-describing); the notes below are gotchas that aren't obvious from the tool descriptions themselves. When editing `.kicad_pro`/`.kicad_sch`/`.kicad_pcb` files:
 
+- **Close KiCad before editing a schematic; keep the board open in KiCad for board edits.** Schematic tools write the file directly, and a stale KiCad session can later save over it. Board tools work on the open board: save it when done.
 - **Never hand-edit KiCad files with text tools.** They're serialized object graphs with UUIDs and cross-references — a text edit can silently corrupt them. Route changes through the Copperpour MCP server (KiCad IPC + validated file editing), not `str_replace`/raw file writes.
 - **Prefer project-local library tables** (`fp-lib-table`/`sym-lib-table` inside `hardware/`, as `garage-console` already does) over relying on global KiCad library aliases defined only in this machine's KiCad config — a global alias doesn't travel with the repo and silently breaks the project for anyone else who clones it.
 - **Save before running DRC, never in the same batch/call.** DRC reads the saved file from disk; calling it alongside a save can read pre-save state and report stale results.
@@ -246,6 +250,20 @@ Hardware design files live alongside firmware in each project's `hardware/` fold
 - **`check_clearance` never measures copper clearance** — its default `anchor` mode gives footprint-anchor-to-anchor distance and `courtyard` mode gives courtyard-to-courtyard distance. Don't use either to predict whether a trace/via will clash with a pad; use `get_component_pads` (it returns pad size/shape/rotation) for the geometry and `run_drc` for real clearance.
 - **Rebuilding a pour**: `delete_graphics` excludes zones; use `list_zones` then `delete_zone` with the UUID and revision it returns, then add the new zone and refill.
 - **No tool sets a schematic symbol's "Exclude from BOM" / "Exclude from Board" flags** (`in_bom`/`on_board`) — `edit_schematic_component` doesn't expose either. A documentation-only symbol (module sourced/assembled by hand, kept in the schematic for reference) has to be marked up by hand-editing the `.kicad_sch` file directly; track upstream issue #435.
+
+### Board design
+
+- **Protect every pin that leaves the board.** Two GPIOs died on garage-water with unprotected inputs. Inputs from cables: TVS at the connector, series resistor, 100 nF to GND, external pull-up. Outputs: series resistor. See `garage-water/hardware` for an example.
+- **Don't use strapping pins** (GPIO4, 5, 8, 9, 15) for external signals.
+- **Record electrical limits with their datasheet source** in `hardware/README.md`.
+- **Mount the XIAO on two 1×7 sockets** so it can be swapped. Its PCB then sits about 11 mm above the board (8.5 mm socket + 2.5 mm header strip). The Seeed 3D model doesn't include the pin headers.
+
+### 3D-printed cases
+
+Current approach, from `garage-water/hardware/case` (not yet confirmed by a test print):
+
+- Generate the case from a Fusion Python script kept in `hardware/case/`, and re-export the STL and STEP after each change.
+- Print in PETG, designed to need no supports. A living hinge is a single 0.2 mm first layer.
 
 ## Testing & Validation
 
