@@ -122,4 +122,15 @@
 		(uuid "5a8de9b3-c34e-4037-9dbd-7999c43e8f12")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/KF141R-2.54-4P.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

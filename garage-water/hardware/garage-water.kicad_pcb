@@ -2989,6 +2989,17 @@
 			(uuid "18812ec0-ba04-4c9e-931a-245503220701")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/KF141R-2.54-4P.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
