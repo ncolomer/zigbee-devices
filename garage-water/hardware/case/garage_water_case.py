@@ -37,7 +37,7 @@ LIP = 0.2                        # lip to side wall
 # Finger buttons: springy tabs in the lid, each with two pieces of 1.75 mm filament.
 # One reaches down to a XIAO button (RESET left, BOOT right), the other is a light pipe above the LED next to it.
 FIL_R = 0.875
-BTN, LED = (5.93, 22.2), (5.6, 19.57)        # from the USB centre line, and y
+BTN, LED = (5.69, 22.2), (5.69, 19.57)      # from the USB centre line (middle of the tab), and y
 BTN_Z = ZT + MODULE_Z + 1.98                 # top of the XIAO buttons
 TAB_X, TAB_Y = (3.09, 8.29), (12.6, 23.6)    # tab, from the USB centre line; it bends near the low y end
 TAB_T, TAB_UP, SLIT = 0.9, 0.8, 0.5          # thickness where it bends, height above the lid, gap around

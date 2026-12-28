@@ -31,7 +31,7 @@ buttons. Each tab takes two pieces of 1.75 mm filament, flush with the top of th
 
 | Hole | Filament | Length | Below the lid |
 |------|----------|--------|---------------|
-| Nearest the USB edge | any, presses the button | 6.5 mm | 4.1 mm (0.1 mm above the button) |
+| Nearest the USB edge | black or any color, presses the button | 6.5 mm | 4.1 mm (0.1 mm above the button) |
 | Other | transparent, light pipe for the LED | 5.9 mm | 3.5 mm |
 
 Left LED: charge. Right LED: status. Not test-printed yet.
