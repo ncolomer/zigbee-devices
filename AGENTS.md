@@ -260,7 +260,7 @@ Hardware design files live alongside firmware in each project's `hardware/` fold
 
 ### 3D-printed cases
 
-Current approach, from `garage-water/hardware/case` (not yet confirmed by a test print):
+Current approach, from `garage-water/hardware/case` (hinge and snap lid confirmed by a test print):
 
 - Generate the case from a Fusion Python script kept in `hardware/case/`, and re-export the STL and STEP after each change.
 - Print in PETG, designed to need no supports. A living hinge is a single 0.2 mm first layer.

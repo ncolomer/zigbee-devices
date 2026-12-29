@@ -34,15 +34,15 @@ TOP = ZL - SEAM                  # top of the tray walls
 USB_Z = ZT + MODULE_Z + 2.87
 SNAP_Y, SNAP_Z = (9, 16), ZL - 1.8
 LIP = 0.2                        # lip to side wall
+RIDGE = 0.8                      # snap ridge on the lip: catches the wall by RIDGE - LIP
 # Finger buttons: springy tabs in the lid, each with two pieces of 1.75 mm filament.
-# One, glued into a blind hole on the inside, reaches down to a XIAO button (RESET left, BOOT right).
-# The other goes through as a light pipe above the LED next to it.
+# The black one reaches down to a XIAO button (RESET left, BOOT right), the clear one is a light pipe
+# above the LED next to it.
 FIL_R = 0.875
 BTN, LED = (5.69, 22.2), (5.69, 19.57)      # from the USB centre line (middle of the tab), and y
 BTN_Z = ZT + MODULE_Z + 1.98                 # top of the XIAO buttons
 TAB_X, TAB_Y = (3.09, 8.29), (12.6, 23.6)    # tab, from the USB centre line; it bends near the low y end
 TAB_T, TAB_UP, SLIT = 0.9, 0.8, 0.5          # thickness where it bends, height above the lid, gap around
-BTN_TOP = H + TAB_UP - 1                     # end of the blind hole, 1 mm below the top of the tab
 
 
 def mm(*v):
@@ -131,8 +131,8 @@ def make_tray(p):
     # Snap grooves, and a lead-in for the lips
     zg = SNAP_Z
     for s, xi in ((-1, XI0), (1, XI1)):
-        p.prism('y', [(xi - s * .3, zg - .85), (xi, zg - .8), (xi + s * .55, zg - .15), (xi + s * .55, zg + .15),
-                      (xi, zg + .7), (xi - s * .3, zg + .75)], SNAP_Y[0] - 1.2, SNAP_Y[1] + .5, True)
+        p.prism('y', [(xi - s * .3, zg - .95), (xi, zg - .9), (xi + s * .7, zg - .2), (xi + s * .7, zg + .1),
+                      (xi, zg + .8), (xi - s * .3, zg + .85)], SNAP_Y[0] - 1.2, SNAP_Y[1] + .5, True)
         p.prism('y', [(xi - s * .1, TOP - .5), (xi + s * .5, TOP + .1), (xi - s * .1, TOP + .1)], -1, YF, True)
     # Thumb recess under the lid edge
     p.window('y', (20.5, 32.5), (TOP - 2.2, TOP + 3), Y1 - .8, Y1 + .5, 1.5)
@@ -158,10 +158,10 @@ def make_cover(p):
         p.prism('x', [(YI - .1, z0), (.3, z0), (1.3, z0 + 1), (1.3, ZL - 2.6), (21.7, ZL - 2.6), (22.5, ZL - 1.8),
                       (22.5, ZL + .1), (YI - .1, ZL + .1)], a, b)
         y0, y1 = SNAP_Y
-        p.prism('z', [(xo - s * .2, y0 - .2), (xo, y0), (xo + s * .65, y0 + .65), (xo + s * .65, y1 - .65), (xo, y1),
-                      (xo - s * .2, y1 + .2)], zs - .7, zs + .6)
-        for t, d in ((-1, .7), (1, .6)):
-            p.prism('y', [(xo, zs + t * d), (xo + s * .75, zs + t * (d - .75)), (xo + s * .75, zs + t * d)],
+        p.prism('z', [(xo - s * .2, y0 - .2), (xo, y0), (xo + s * RIDGE, y0 + RIDGE), (xo + s * RIDGE, y1 - RIDGE), (xo, y1),
+                      (xo - s * .2, y1 + .2)], zs - RIDGE, zs + RIDGE - .1)
+        for t, d in ((-1, RIDGE), (1, RIDGE - .1)):
+            p.prism('y', [(xo, zs + t * d), (xo + s * (RIDGE + .1), zs + t * (d - RIDGE - .1)), (xo + s * (RIDGE + .1), zs + t * d)],
                     y0 - 1, y1 + 1, True)
 
 
@@ -188,9 +188,9 @@ def make_buttons(p):
         p.box((x0 - SLIT, x1 + SLIT), (y1, y1 + .6), z, True)
         # Thinner on the inside where it bends
         p.prism('x', [(12.2, ZL - .1), (13, H - TAB_T), (16.2, H - TAB_T), (17, ZL - .1)], x0 - SLIT, x1 + SLIT, True)
-        for (x, y), z1 in ((BTN, BTN_TOP), (LED, H + 2)):
+        for x, y in (BTN, LED):
             col = adsk.core.ObjectCollection.create()
-            col.add(cylinder(p, USB_X + s * x, y, ZL - 1, z1, 'hole'))
+            col.add(cylinder(p, USB_X + s * x, y, ZL - 1, H + 2, 'hole'))
             ci = p.c.features.combineFeatures.createInput(p.body, col)
             ci.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
             p.c.features.combineFeatures.add(ci)
@@ -259,7 +259,7 @@ def build(root):
     make_buttons(cover)
     for side, text in ((-1, 'RST'), (1, 'BOOT')):
         label(cover, text, 9.6, 2.6, USB_X + side * sum(TAB_X) / 2)
-        cylinder(cover, USB_X + side * BTN[0], BTN[1], BTN_Z + .2, BTN_TOP, 'button pin (filament, not printed)')
+        cylinder(cover, USB_X + side * BTN[0], BTN[1], BTN_Z + .2, H + TAB_UP, 'button pin (filament, not printed)')
         cylinder(cover, USB_X + side * LED[0], LED[1], BTN_Z + .7, H + TAB_UP, 'light pipe (filament, not printed)')
     for text, y in (('M1', 17.8), ('M2', 12.7), ('RELAY', 5.4)):
         label(cover, text, y)
