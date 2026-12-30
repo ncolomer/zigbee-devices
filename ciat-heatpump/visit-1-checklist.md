@@ -19,11 +19,20 @@ Une version à imprimer, avec les photos de la carte et la place pour écrire, e
 
 ## 1. Sur le thermostat (peut se faire dès maintenant)
 
+1. Depuis l'accueil, un appui ouvre le menu général, sur « Retour ».
+2. Tourner de 2 crans à gauche : « Paramétrage groupe » (icône outils). Vérifier le nom, puis appuyer.
+3. « Niveau d'accès », puis « Accès niveau 2 » : régler chaque chiffre du code en tournant, appuyer pour passer au suivant. S'il propose « Saisir nouveau code », répondre NON.
+4. Ouvrir les sous-menus ci-dessous et faire défiler en tournant, sans appuyer sur un paramètre.
+
 Prendre en photo, sans rien changer :
 
-- [ ] Les paramètres `P07`, `P11`, `P13`, `P15`, `P99`, `P170`, `P450`, `P460`
-- [ ] Le mode en cours (éco, confort ou programme) et les températures réglées
-- [ ] La mémoire des alarmes
+- [ ] « Paramètres machine » : `P07`, `P11`, `P13`, `P15`, `P99`
+- [ ] « Paramètres réglage » : `P170`
+- [ ] « Paramètres lecture » : `P450`, `P460`
+- [ ] « Mémoire alarmes »
+- [ ] Menu général, 4 crans à gauche, « Mode fonctionnement », « Mode chaud » : la marche en cours (éco, confort ou programme) et les températures
+
+Ne jamais valider « Marche/Arrêt », « Mise en service » ni « Reset alarmes ». Ne pas modifier `P99` : sur NON, la pompe à chaleur ne peut plus démarrer. Ne pas garder le bouton appuyé : cela peut remettre un compteur à zéro.
 
 ## 2. Couper le courant
 
