@@ -16,7 +16,7 @@ Compter environ 1 h 30, un jour doux.
 - [ ] Multimètre, petit tournevis plat, téléphone
 - [ ] Les photos de la visite 1
 - [ ] 8 fils isolés d'environ 1 m (0,5 mm²), étiquetés J7-1, J7-2, J7-3, J8-1, J8-2, J8-3, J11-2, J11-3
-- [ ] 3 fils Dupont femelles pour J9, rallongés à environ 1 m, étiquetés J9-1, J9-2, J9-3
+- [ ] 4 fils Dupont femelles pour J9, rallongés à environ 1 m, étiquetés J9-1 à J9-4
 - [ ] Connecteurs à levier (type Wago) : un par fil, plus un double
 - [ ] Ruban isolant et colliers de serrage
 
@@ -45,11 +45,11 @@ Redémarrer la pompe à chaleur. Le thermostat peut afficher « Défaut sonde ex
 
 Mesurer au bout des fils, en continu (DC) puis en alternatif (AC) :
 
-| Bornier | 1-terre | 2-terre | 3-terre | 1-2 | 1-3 | 2-3 |
-|---|---|---|---|---|---|---|
-| J7 | | | | | | |
-| J8 | | | | | | |
-| J9 | | | | | | |
+| Bornier | 1-terre | 2-terre | 3-terre | 4-terre | 1-2 | 1-3 | 2-3 | 1-4 | 2-4 | 3-4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| J7 | | | | – | | | | – | – | – |
+| J8 | | | | – | | | | – | – | – |
+| J9 | | | | | | | | | | |
 
 - **Plus de 25 V avec la terre** (sauf du 24 V continu bien stable) : couper le disjoncteur et arrêter là.
 - **Plus de 5 V continu entre deux fils** : l'un des deux est une alimentation. Ne pas brancher ces deux fils sur l'adaptateur.

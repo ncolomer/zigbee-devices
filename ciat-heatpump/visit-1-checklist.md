@@ -4,13 +4,16 @@ But : répondre aux premières questions, sans adaptateur et sans rien brancher.
 
 Compter environ 45 minutes, un jour doux.
 
+Une version à imprimer, avec les photos de la carte et la place pour écrire, existe en PDF. Elle n'est pas dans ce dépôt public.
+
 **Danger : il y a du 400 V dans le coffret.** On ne l'ouvre que disjoncteur coupé.
 
 ## À préparer
 
 - [ ] Téléphone chargé et lampe
 - [ ] Multimètre
-- [ ] Pied à coulisse, ou règle
+- [ ] Pied à coulisse et réglet
+- [ ] Une grande règle ou un tasseau droit
 - [ ] Tournevis pour le capot
 - [ ] Cette fiche et un stylo
 
@@ -27,44 +30,45 @@ Prendre en photo, sans rien changer :
 1. Arrêter la pompe à chaleur sur le thermostat et attendre l'arrêt du compresseur.
 2. Couper le disjoncteur, une seule fois. Le couper et le remettre plusieurs fois de suite peut lancer l'appairage radio.
 3. Ouvrir le coffret et attendre 5 minutes.
-4. Vérifier au multimètre qu'il n'y a plus de tension sur l'arrivée électrique.
+4. Essayer le multimètre (V~) sur une prise, puis vérifier qu'il n'y a plus de tension à l'arrivée électrique (bas du filtre) et sur le bornier bleu et vert de la carte. S'il reste plus de 10 V, refermer et arrêter là.
+5. Réessayer le multimètre sur la prise.
 
-## 3. Photos, dans l'ordre d'importance
+## 3. Photos
 
-- [ ] **Les deux petites puces noires à 8 pattes**, l'une à côté de J9/J10, l'autre à côté du cavalier `W2`. On doit pouvoir lire les inscriptions : éclairer de côté, essayer plusieurs angles
-- [ ] **J9 et J10** vus de dessus, avec une règle
-- [ ] **J7, J8 et J11** de face avec une règle, puis de côté pour voir l'entrée des fils
-- [ ] Le cavalier `W2` : quelles broches relie-t-il ?
-- [ ] J11 : y a-t-il un cavalier entre 1 et 2 ? entre 2 et 3 ?
-- [ ] La place libre à côté de J11 et J8, avec une règle
-- [ ] Le bornier numéroté (bornes 1 à 13), ses fils et le rail libre à côté
-- [ ] Les parois et les passages de câbles, pour sortir l'antenne
-- [ ] Le coffret entier, de face
+- [ ] **A, B (macro)** : les deux petites puces noires à 8 pattes, A à gauche de J10, B à gauche du cavalier `W2`. On doit pouvoir lire les inscriptions : éclairer de côté, essayer plusieurs angles
+- [ ] **C (macro)** : J10, J9 et `W2` vus de dessus, avec un réglet. Quelles broches le cavalier de `W2` relie-t-il ?
+- [ ] **D** : J11, J8 et J7 vus de dessus, avec un réglet
+- [ ] **E** : les mêmes de côté, pour voir l'entrée des fils. Y a-t-il un cavalier sur J11 entre 1 et 2 ? entre 2 et 3 ?
+- [ ] **F** : la tôle libre à droite de la carte, avec un réglet
+- [ ] **G** : le bornier numéroté (bornes 1 à 13) et le rail libre à côté
+- [ ] **H** : les trous de sortie des câbles, pour l'antenne
+- [ ] **I** : le coffret entier, de face
 
 ## 4. Mesures
 
-| Mesure | mm |
-|---|---|
-| J11 : de la première à la dernière vis | |
-| De la dernière vis de J11 à la première vis de J8 | |
-| Trou d'entrée des fils : largeur × hauteur | |
-| Hauteur de ce trou au-dessus de la tôle | |
-| Du bord de la carte au premier serre-câble | |
-| Place libre à côté de J11 et J8 : largeur × hauteur | |
-| De la tôle au capot fermé | |
-| J9 : de la première à la dernière broche | |
-| Longueur de rail libre | |
+| N° | Mesure | Attendu | mm |
+|---|---|---|---|
+| 1 | J11 : de la vis 3 à la vis 1 | 10 | |
+| 2 | De la vis 1 de J11 à la vis 3 de J8 | 7 | |
+| 3 | Du bord de la carte au premier serre-câble | 25 | |
+| 4 | Tôle libre à droite de la carte : largeur × hauteur | 130 × 115 | |
+| 5 | Longueur de rail libre | 100 | |
+| 6 | Trou d'entrée des fils : largeur × hauteur | | |
+| 7 | Du bas de ce trou jusqu'à la tôle | | |
+| 8 | De la tôle au capot fermé | | |
+| 9 | J9 : de la broche 1 à la broche 4 | 7,5 | |
 
-## 5. Tests au multimètre, en mode « bip »
+## 5. Tests de continuité (le « bip »)
 
-Toujours disjoncteur coupé. Noter seulement ce qui bipe.
+Toujours disjoncteur coupé. Mettre B si ça sonne, – sinon.
 
-| Test | Résultat |
-|---|---|
-| Chaque borne de J8 avec chaque broche de J9 | |
-| Chaque borne de J8 avec chaque borne de J7 | |
-| Chaque borne de J8 avec la terre | |
-| Chaque broche de J9 avec la terre | |
+| | J9-1 | J9-2 | J9-3 | J9-4 | J7-1 | J7-2 | J7-3 | terre |
+|---|---|---|---|---|---|---|---|---|
+| J8-1 | | | | | | | | |
+| J8-2 | | | | | | | | |
+| J8-3 | | | | | | | | |
+
+Puis chaque broche de J9 (1 à 4) avec la terre, prise sur le bornier jaune et vert de la carte.
 
 ## 6. Refermer
 

@@ -48,7 +48,7 @@ The names follow the French fil pilote orders, as in Zigbee2MQTT's [`pilot_wire_
 | J9 is the port for CIAT's add-on card ("Carte additionnelle"), used by the 2-zone kit | Manual, 9.6 and 14 |
 | Accessory terminals 1-3 are live, neutral and earth, fed by the board through J6 | Unit schematic |
 | J8 and J9 look like RS485 (8-pin chips, surge protection, jumper `W2`) | Board photos, **unconfirmed** |
-| J9 and J10 have 3 pins at about 2.5 mm. J9 is an open header with a locking tab, J10 is shrouded (JST XH style) | Board photos |
+| J9 has 4 pins (pin 1 marked on the left), J10 has 3, all at about 2.5 mm. J9 is an open header with a locking tab, J10 is shrouded (JST XH style) | Board photos |
 | J9 or J10 may supply power: a part marked 24 V, probably a resettable fuse, sits beside them | Board photos, **unconfirmed** |
 
 Manual: [CIAT N 15.18 B](https://www.prosynergie.fr/media/fichier/FICHIER_LIE_A_1674.pdf) (French).
