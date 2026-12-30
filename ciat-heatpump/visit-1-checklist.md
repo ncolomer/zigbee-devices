@@ -2,7 +2,7 @@
 
 But : répondre aux premières questions, sans adaptateur et sans rien brancher. Le disjoncteur reste coupé pendant toute l'ouverture.
 
-Compter environ 45 minutes, un jour doux.
+Compter environ 45 minutes, chauffage arrêté pendant ce temps.
 
 Une version à imprimer, avec les photos de la carte et la place pour écrire, existe en PDF. Elle n'est pas dans ce dépôt public.
 

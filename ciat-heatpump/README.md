@@ -7,6 +7,7 @@ Zigbee control and monitoring of a CIAT GeoCIAT Power 50HT heat pump, through it
 ## Rules
 
 - The heat pump heats the house: every step must be reversible.
+- The house must stay at 19 °C or above (pets), including when nobody is home.
 - Listen only. Never transmit on the board's ports.
 - No vendor cloud, app or gateway.
 
@@ -17,8 +18,10 @@ The wireless CIAT thermostat stays in charge: it keeps the target temperatures, 
 | Mode in Home Assistant | Card action | Status |
 |---|---|---|
 | `thermostat` (default) | Contact closed: the thermostat decides, as if no card were fitted | Documented input |
-| `frost_protection` | Contact open: absence mode, room target `P170` (15 °C on this unit) | Documented input, polarity to test |
+| `frost_protection` | Contact open: absence mode, room target `P170` (15 °C on this unit) | Documented input, but 15 °C is the highest `P170` allows: too cold for normal use here |
 | `eco`, `comfort` | None: no contact input selects them | Needs a data port (J9?) or the radio |
+
+So the lowest useful mode is `eco`, which no contact input offers. The project depends on finding a usable data port.
 
 The contact can only lower the heating. If the thermostat itself is set to absence, closing the contact does not bring comfort back.
 

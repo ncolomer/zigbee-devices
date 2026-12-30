@@ -2,7 +2,7 @@
 
 But : savoir si J8 ou J9 donne des données, puis tout remettre comme avant. À faire après la [visite 1](visit-1-checklist.md), une fois l'adaptateur reçu. La liste des bornes à brancher sera revue avec les photos de la visite 1.
 
-Compter environ 1 h 30, un jour doux.
+Compter environ 1 h 30, en partie chauffage arrêté.
 
 **Danger : il y a du 400 V dans le coffret.** On ne met les mains dedans que disjoncteur coupé. Les mesures sous tension se font dehors, coffret fermé, au bout de fils qu'on a fait sortir.
 
@@ -79,6 +79,8 @@ Le script écoute seulement, il n'envoie rien. Ne brancher que deux fils à la f
 Si tout reste silencieux, c'est aussi une réponse utile.
 
 ## 6. Essai du mode hors-gel (facultatif)
+
+Pas utile pour l'instant : ce mode vise 15 °C au maximum, trop froid pour la maison.
 
 À faire seulement si on l'a décidé avant : on change un réglage de la pompe à chaleur, puis on le remet.
 
