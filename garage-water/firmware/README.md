@@ -1,29 +1,29 @@
 # Garage Water
 
 Mains-powered Zigbee **router** for a garage water console. Drop-in replacement for a
-ptvo.info `garage.water` firmware, reimplemented on a Seeed XIAO ESP32-C6 with a Grove
-Shield. It selects the water source with a relay and totals two water meters.
+ptvo.info `garage.water` firmware, reimplemented on a Seeed XIAO ESP32-C6 with a
+[carrier PCB](../hardware/README.md). It selects the water source with a relay and totals two water meters.
 
 ## Hardware
 
-- **Board**: Seeed Studio XIAO ESP32C6 + Grove Shield for XIAO
+- **Board**: Seeed Studio XIAO ESP32C6 + [carrier PCB](../hardware/README.md) (same pins as the former Grove Shield)
 - **Power**: mains via USB-C (no battery) — always awake, no deep sleep
-- **Relay**: 3.3V-piloted, Normally Open, **energized on LOW**
+- **Relay**: 3.3V-piloted module (3 V coil, e.g. JQC3F-03VDC) with the trigger jumper on **High**: energized on HIGH
 
 ### Pin Connections
 
 | Function            | Pin  | GPIO   | Notes                                              |
 |---------------------|------|--------|----------------------------------------------------|
-| Relay control       | D4   | 22     | ON/grid = LOW (energized), OFF/tank = HIGH         |
-| Water meter 1 pulse | D1   | 1      | internal pull-up, CHANGE interrupt, settled-level debounce (100 ms close, 500 ms re-arm)|
-| Water meter 2 pulse | D2   | 2      | internal pull-up, CHANGE interrupt, settled-level debounce (100 ms close, 500 ms re-arm)|
+| Relay control       | D4   | 22     | ON/grid = HIGH (energized), OFF/tank = LOW         |
+| Water meter 1 pulse | D1   | 1      | internal + 4.7 kΩ carrier pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
+| Water meter 2 pulse | D2   | 2      | internal + 4.7 kΩ carrier pull-up, CHANGE interrupt, counts first LOW, 500 ms HIGH to re-arm|
 | Factory reset       | BOOT | 9      | onboard button, hold 3 s                           |
 | Status LED          | —    | 15     | pairing / activity feedback                        |
 | Spare               | D0, D7 | 0, 17 | unused                                            |
 
-**Water source / fail-safe:** the relay idles HIGH (de-energized) via pull-up, and the
-tank is wired to the de-energized side, so an **unpowered device selects the rain tank**.
-Selecting grid (`ON`) energizes the coil. Relay state is remembered across power loss.
+**Water source / fail-safe:** the relay is de-energized when the pin is LOW. The firmware
+drives it LOW first thing in `setup()`, and the tank is wired to the de-energized side, so an
+**unpowered device selects the rain tank**. Selecting grid (`ON`) energizes the coil. Relay state is remembered across power loss.
 
 ## Behavior
 
