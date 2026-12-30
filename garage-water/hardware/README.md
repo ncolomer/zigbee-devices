@@ -24,6 +24,16 @@ Check it on the real module before ordering.
 
 **J1 footprint:** drawn from the [Kefa KF141R-2.54 datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF141R-2-54-4P_C475126.pdf) (LCSC C475126).
 
+## Ordering
+
+Run `scripts/fab-gate.sh` first if the copper changed. On JLCPCB, upload the three files from `fab_export/`:
+the gerbers zip, then with PCB Assembly on (Economic, top side) the BOM and the CPL.
+
+Options used: 2 layers, 1.6 mm, lead-free HASL, 5 boards, 2 assembled. All 17 parts are placed by JLCPCB.
+
+Check the Component Placements preview before paying: J1 and J3 must open towards the board edge.
+`jlcpcb-cpl-corrections.json` holds the rotations confirmed there.
+
 ## Case
 
 One PETG piece in `case/`, printed flat without supports. The `RST` and `BOOT` tabs in the lid press the XIAO's

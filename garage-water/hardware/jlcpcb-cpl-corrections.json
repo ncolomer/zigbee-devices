@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_id": "garage-water-jlcpcb-v1",
+  "provenance": "Checked in JLCPCB Component Placements on 2026-12-30, all 17 parts. The 1x7 sockets need 90 deg. J1 (KF141R) and J3 (JST PH S3B, side entry) need no rotation: unlike the vertical JSTs on garage-console and garage-water-tank, 180 deg turns J3 the wrong way. No offsets: the CPL carries pad-box centres, not footprint anchors.",
+  "footprint_rules": [
+    {
+      "id": "pin-socket-1x07",
+      "footprint_prefix": "PinSocket_1x07_P2.54mm_Vertical",
+      "rotation_degrees": 90
+    }
+  ]
+}
