@@ -17,7 +17,7 @@ The wireless CIAT thermostat stays in charge: it keeps the target temperatures, 
 | Mode in Home Assistant | Card action | Status |
 |---|---|---|
 | `thermostat` (default) | Contact closed: the thermostat decides, as if no card were fitted | Documented input |
-| `frost_protection` | Contact open: absence mode, room target `P170` (8-15 °C) | Documented input, polarity to test |
+| `frost_protection` | Contact open: absence mode, room target `P170` (15 °C on this unit) | Documented input, polarity to test |
 | `eco`, `comfort` | None: no contact input selects them | Needs a data port (J9?) or the radio |
 
 The contact can only lower the heating. If the thermostat itself is set to absence, closing the contact does not bring comfort back.
@@ -37,6 +37,9 @@ The names follow the French fil pilote orders, as in Zigbee2MQTT's [`pilot_wire_
 | Item | Source |
 |---|---|
 | This unit only heats: no cooling, no domestic hot water, so J11 2-3 is free for `ABSENCE` | Owner |
+| Settings read on the thermostat: `P07` `RADIATEUR`, `P11` `NON`, `P13` `PAC`, `P15` `NON UTILISEE`, `P99` `OUI`, `P170` 15 °C (range 8-15), `P450` V05.00 | Photos, 2026-12-30 |
+| `P460` (add-on card version) is not listed, which fits with no add-on card on J9 | Photos, 2026-12-30 |
+| All 20 stored alarms are about the wireless outdoor sensor (`LIAISON SONDE EXT`, `SONDE EXTERIEURE`). While its signal is lost, the board assumes 0 °C outside | Photos, 2026-12-30, and manual, 13 |
 | J11 2-3 with `P15` = `ABSENCE`: closed = the thermostat decides, open = absence mode | Manual, 5.6.2. The [user manual](https://ciat-nl-prod.azurewebsites.net/cache/1/products/n1089e_homeconnect.pdf), 7.3, says closed = absence |
 | `P16` (ECO signal) is sent by the heat pump to CIAT fan coils, it is not an eco input | Manual, 5.3, and [CIAT HomeConnect page](http://www.ciat.com/rubrique/index/fra-habitat-individuel-Nos-produits-regulation-HOMECONNECT/3522) |
 | J11 1-2 closed = normal, open = stops what `P13` selects (`PAC`, `APPOINT` or both). Not active in absence mode | Manual, 5.6.1 |

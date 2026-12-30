@@ -17,7 +17,7 @@ Une version à imprimer, avec les photos de la carte et la place pour écrire, e
 - [ ] Tournevis pour le capot
 - [ ] Cette fiche et un stylo
 
-## 1. Sur le thermostat (peut se faire dès maintenant)
+## 1. Sur le thermostat (fait le 30/12/2026, valeurs dans le [README](README.md))
 
 1. Depuis l'accueil, un appui ouvre le menu général, sur « Retour ».
 2. Tourner de 2 crans à gauche : « Paramétrage groupe » (icône outils). Vérifier le nom, puis appuyer.

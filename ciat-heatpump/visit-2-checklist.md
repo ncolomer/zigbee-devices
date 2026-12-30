@@ -87,7 +87,7 @@ Si tout reste silencieux, c'est aussi une réponse utile.
 3. Le thermostat permet-il toujours de choisir éco et confort ? Photo.
 4. Séparer les deux fils. Qu'affiche le thermostat ? Photo.
 5. Relier à nouveau les deux fils. Le mode d'avant revient-il tout seul ?
-6. Remettre `P15` à sa valeur de départ, puis `P99` sur `OUI`.
+6. Remettre `P15` à sa valeur de départ (`NON UTILISEE`), puis `P99` sur `OUI`.
 
 Si c'est l'inverse (fils reliés = hors-gel), le noter : la carte saura gérer les deux cas.
 
