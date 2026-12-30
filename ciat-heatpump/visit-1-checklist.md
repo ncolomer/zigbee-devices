@@ -21,7 +21,7 @@ Une version à imprimer, avec les photos de la carte et la place pour écrire, e
 
 1. Depuis l'accueil, un appui ouvre le menu général, sur « Retour ».
 2. Tourner de 2 crans à gauche : « Paramétrage groupe » (icône outils). Vérifier le nom, puis appuyer.
-3. « Niveau d'accès », puis « Accès niveau 2 » : régler chaque chiffre du code en tournant, appuyer pour passer au suivant. S'il propose « Saisir nouveau code », répondre NON.
+3. « Niveau d'accès », puis « Accès niveau 3 » (ou 2, selon le code) : régler chaque chiffre du code en tournant, appuyer pour passer au suivant. S'il propose « Saisir nouveau code », répondre NON.
 4. Ouvrir les sous-menus ci-dessous et faire défiler en tournant, sans appuyer sur un paramètre.
 
 Prendre en photo, sans rien changer :
