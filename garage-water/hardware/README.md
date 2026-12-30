@@ -20,7 +20,8 @@ Carries a XIAO ESP32C6 on two 1×7 sockets, with the USB port at the edge marked
 **Relay module:** no manufacturer datasheet was found for the BESTEP JQC3F-03VDC-C board. The
 current comes from a [traced schematic of a similar module](https://k6jca.blogspot.com/2022/05/schematic-amazon-relay-module-1-channel.html):
 IN feeds the optocoupler LED and 1 kΩ to GND with the jumper on High, so (3.3 V − 1.2 V) / (1 kΩ + R5).
-Check it on the real module before ordering.
+Bench test on a spare module at 3.3 V: it switches the same with and without 100 Ω in series with IN.
+Currents not measured.
 
 **J1 footprint:** drawn from the [Kefa KF141R-2.54 datasheet](https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF141R-2-54-4P_C475126.pdf) (LCSC C475126).
 
