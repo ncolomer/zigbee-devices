@@ -28,7 +28,9 @@ static parlio_rx_delimiter_handle_t delimiter;
 static uint16_t *ring;
 static uint32_t dataMask;
 
-static volatile uint32_t received, errors, errorsSwapped, firstError;
+// Running totals since boot: the capture never stops, as on the real board
+static uint32_t sent;
+static volatile uint32_t received, errors, firstError;
 
 // Pseudo-random 9-bit value for write number n, so a lost or repeated write shows up at once
 static inline uint16_t IRAM_ATTR expected(uint32_t n) {
@@ -45,7 +47,6 @@ static bool IRAM_ATTR onPartial(parlio_rx_unit_handle_t, const parlio_rx_event_d
       if (errors == 0) firstError = n;
       errors = errors + 1;
     }
-    if ((__builtin_bswap16(s[i]) & 0x1FF) != want) errorsSwapped = errorsSwapped + 1;
   }
   received = n;
   return false;
@@ -85,7 +86,8 @@ static void startCapture() {
   ESP_ERROR_CHECK(parlio_new_rx_unit(&cfg, &rx));
 
   parlio_rx_soft_delimiter_config_t del = {};
-  del.sample_edge = PARLIO_SAMPLE_EDGE_POS;
+  // Measured on this chip: NEG reads the data on the rising edge of the external clock, POS on the falling one
+  del.sample_edge = PARLIO_SAMPLE_EDGE_NEG;
   del.bit_pack_order = PARLIO_BIT_PACK_ORDER_LSB;
   del.eof_data_len = RING_BYTES;
   ESP_ERROR_CHECK(parlio_new_rx_soft_delimiter(&del, &delimiter));
@@ -99,24 +101,19 @@ static void startCapture() {
   gpio_set_level(PIN_WR, 1);
   gpio_set_direction(PIN_WR, GPIO_MODE_INPUT_OUTPUT);
   ESP_ERROR_CHECK(parlio_rx_unit_enable(rx, true));
-}
-
-static void runTest(const Timing &t) {
-  received = 0;
-  errors = 0;
-  errorsSwapped = 0;
-  firstError = 0;
-  memset(ring, 0xFF, RING_BYTES);
 
   parlio_receive_config_t rc = {};
   rc.delimiter = delimiter;
   rc.flags.partial_rx_en = 1;
   ESP_ERROR_CHECK(parlio_rx_unit_receive(rx, ring, RING_BYTES, &rc));
   ESP_ERROR_CHECK(parlio_rx_soft_delimiter_start_stop(rx, delimiter, true));
+}
 
+static void runTest(const Timing &t) {
+  errors = 0;
+  const uint32_t sentBefore = sent;
   const uint32_t mhz = getCpuFrequencyMhz();
   const uint32_t low = t.low_ns * mhz / 1000, period = t.period_ns * mhz / 1000;
-  uint32_t sent = 0;
   // Screen refreshes of varying size, separated by pauses during which the strobe is still
   for (int burst = 0; burst < 200; burst++) {
     int count = 100 + (burst * 37) % 900;
@@ -129,17 +126,10 @@ static void runTest(const Timing &t) {
   uint32_t inMemory = received;
   while (inMemory < sent && (ring[inMemory % RING_SAMPLES] & 0x1FF) == expected(inMemory)) inMemory++;
 
-  DEBUG_PRINTLN("WR low %4lu ns, period %4lu ns: sent %lu, by interrupt %lu, in memory %lu, errors %lu (bytes swapped: %lu), first at %lu -> %s",
-    t.low_ns, t.period_ns, sent, received, inMemory, errors, errorsSwapped, firstError,
-    received > 0 && errors == 0 && sent - received <= RING_SAMPLES ? "OK" : "FAIL");
-  DEBUG_PRINTLN("  first raw %04x %04x %04x %04x, expected %04x %04x %04x %04x",
-    ring[0], ring[1], ring[2], ring[3],
-    expected(sent / RING_SAMPLES * RING_SAMPLES), expected(sent / RING_SAMPLES * RING_SAMPLES + 1),
-    expected(sent / RING_SAMPLES * RING_SAMPLES + 2), expected(sent / RING_SAMPLES * RING_SAMPLES + 3));
-
-  parlio_rx_soft_delimiter_start_stop(rx, delimiter, false);
-  parlio_rx_unit_disable(rx);
-  parlio_rx_unit_enable(rx, true);
+  const uint32_t late = sent - inMemory;
+  DEBUG_PRINTLN("WR low %4lu ns, period %4lu ns: %lu writes, %lu errors (first at %lu), last %lu not in memory yet -> %s",
+    t.low_ns, t.period_ns, sent - sentBefore, errors, errors ? firstError : 0, late,
+    received > sentBefore && errors == 0 && late <= 2 ? "OK" : "FAIL");
 }
 
 void setup() {
@@ -147,6 +137,7 @@ void setup() {
   for (gpio_num_t p : DATA_PINS) dataMask |= 1u << p;
   ring = (uint16_t *)heap_caps_aligned_calloc(4, 1, RING_BYTES, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
   startCapture();
+  writeBus(0, 160, 640);  // the first strobe after the start is not recorded
 }
 
 void loop() {

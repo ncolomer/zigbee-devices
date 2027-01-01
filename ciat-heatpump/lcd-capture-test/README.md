@@ -12,3 +12,11 @@ pio run -e debug -t upload -t monitor
 
 Each line ends with `OK` when no write was lost, repeated or altered. Not covered: the Zigbee radio running at the
 same time, and the real voltage levels of the thermostat.
+
+## Result (2027-01-01, ESP32-C6FH4 rev 0.2)
+
+No error over two passes of 5 × 107,400 writes, with strobes down to 60 ns and one write per microsecond in bursts.
+
+- The data is read on the rising edge of the strobe with `PARLIO_SAMPLE_EDGE_NEG`; `POS` reads on the falling edge.
+- The first write after the capture starts is not recorded.
+- The last one or two writes reach memory only when the next write comes.
