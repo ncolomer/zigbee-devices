@@ -2,7 +2,7 @@
 
 Zigbee control and monitoring of a CIAT GeoCIAT Power 50HT heat pump, through its regulation board (`O09105-1-F`).
 
-**Status:** exploration. Nothing is connected to the heat pump yet.
+**Status:** exploration. Nothing is connected to the heat pump or the thermostat yet.
 
 ## Rules
 
@@ -11,7 +11,14 @@ Zigbee control and monitoring of a CIAT GeoCIAT Power 50HT heat pump, through it
 - Listen only. Never transmit on the board's ports.
 - No vendor cloud, app or gateway.
 
-## Target design
+## Current direction: a module inside the thermostat
+
+No contact input of the heat pump selects `eco` or `comfort` (see below), but the thermostat itself does. A module in its battery bay would turn the knob electronically and read the screen to check the result. The thermostat stays in charge and the change is reversible: put the cells back.
+
+- [hardware/](hardware/README.md): the board, drawn and checked, not ordered
+- [lcd-capture-test/](lcd-capture-test/): bench test of the screen capture
+
+## Earlier design: a card in the heat pump cabinet
 
 The wireless CIAT thermostat stays in charge: it keeps the target temperatures, the room measurement and the schedule. Home Assistant only overrides the mode.
 
