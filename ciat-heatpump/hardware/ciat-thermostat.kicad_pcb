@@ -12630,7 +12630,7 @@
 		)
 	)
 	(gr_text "github.com/ncolomer/zigbee-devices"
-		(at 113 93.5 0)
+		(at 115.5 92.8 0)
 		(layer "B.SilkS")
 		(uuid "fa8daaf8-4f79-45d8-a226-f24603f78361")
 		(effects
