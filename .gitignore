@@ -47,3 +47,9 @@ node_modules/
 
 # Local scratch notes
 TODOS.md
+
+# Serial captures from ciat-heatpump/tools/listen.py
+capture-*.jsonl
+
+# Printable visit sheets: contain photos of the unit, keep them out of this public repo
+ciat-heatpump/private/
